@@ -152,22 +152,23 @@ export default function ThreeMCaseStudy() {
 
           <h1 className="type-h1 mb-6 fade-in">
             <span className="block">
-              3M&apos;s AI had the answers.
+              Helped doctors capture a more complete picture
             </span>
             <span className="block">
-              Clinicians had a workflow.
+              of patients&apos; chronic conditions,
             </span>
             <span
               className="block mt-4 type-h2"
               style={{ color: primaryColor }}
             >
-              I designed where the two meet.
+              raising the average risk score 25%
             </span>
           </h1>
 
           <p className="type-body text-gray-700 max-w-2xl mb-12 fade-in">
-            After I redesigned how clinicians review its suggestions, 3M&apos;s AI saw 25% more of its flagged
-            diagnoses accepted, recovering millions of dollars more in missed billing.
+            25% higher average HCC risk adjustment (RAF) score with the AI nudges I designed vs. without. I was
+            the only designer and researcher on a team of about 30, working on both the nudges doctors see and the
+            app specialists use to review what the AI found.
           </p>
         </div>
 
@@ -234,22 +235,21 @@ export default function ThreeMCaseStudy() {
           <div className="lg:col-span-3">
             <p className="type-eyebrow text-gray-500 mb-3">The problem</p>
             <h2 className="type-h2 mb-4">
-              AI output without <span style={{ color: primaryColor }}>information hierarchy</span> is just more work,
-              particularly in a complex space like medical billing
+              AI findings without <span style={{ color: primaryColor }}>information hierarchy</span> left specialists
+              to do the sorting themselves
             </h2>
             <p className="type-body text-gray-600 mb-5">
-              3M&apos;s AI-based HCC Management software (dating back to 2016) scans medical documentation and prior
-              billing to identify evidence of missed diagnoses. The evidence is reviewed by specialists before being
-              forwarded to doctors.
+              3M&apos;s HCC Management software (dating back to 2016) uses AI to scan medical documentation and prior
+              billing for evidence of missed diagnoses. Documentation specialists review that evidence before it goes
+              to doctors.
             </p>
             <p className="type-body text-gray-600 mb-5">
-              Prior to the redesign I worked on, the AI just showed each finding as an identical row in a table, which
-              was inefficient for medical specialists to work from.
+              Before my redesign, every finding showed up as an identical row in a table, so specialists had no way
+              to tell which ones mattered.
             </p>
             <p className="type-body text-gray-600">
-              I worked with subject matter experts (learning the ropes how HCC medical coding works) and conducted
-              contextual inquiries, shadowing medical documentation specialists to identify problems and
-              opportunities.
+              I worked with subject matter experts (learning the ropes of how HCC medical coding works) and shadowed
+              documentation specialists at their desks to see where the time went.
             </p>
           </div>
           <div className="lg:col-span-2">
@@ -383,13 +383,13 @@ export default function ThreeMCaseStudy() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <p className="type-eyebrow text-gray-500 mb-3">The redesign</p>
           <h2 className="type-h2">
-            Meeting clinicians where they work
+            Plugging into the lists specialists already use
           </h2>
           <p className="type-body text-gray-600 mt-4">
             After testing prototypes with engineering stakeholders and vocal power users, I gave the flat diagnosis
             list the hierarchy it was missing: HCC grouping and status at a glance. Then, rather than competing with
-            team leads&apos; lists, I pushed leadership toward smaller changes that plug into them, earning power
-            users major time savings at a fraction of the engineering cost.
+            team leads&apos; lists, I pushed leadership toward smaller changes that plug into them, which cost far
+            less engineering time than rebuilding those lists inside our app.
           </p>
         </div>
 
@@ -430,9 +430,9 @@ export default function ThreeMCaseStudy() {
                 the same AI also surfaces nudges to doctors <em>mid-visit, while a patient sits across from them</em>.
               </p>
               <p className="type-body text-gray-600">
-                I led both ends: a compact desktop widget that earns a glance without competing with the patient, and
-                the dense review workspace it hands off to. Same engine, opposite information densities, because the
-                attention economics of the two users are opposite.
+                I designed both ends: a compact desktop widget a doctor can read at a glance without turning away from
+                the patient, and the dense review workspace specialists sit with all day. Same AI, opposite
+                information density, because one user has seconds and the other has a whole shift.
               </p>
             </div>
             <div>
@@ -454,9 +454,9 @@ export default function ThreeMCaseStudy() {
               How loudly should the AI announce itself?
             </h2>
             <p className="type-body text-gray-600 mt-4">
-              Meeting clinicians where they are includes their trust posture. Doctors asked us to label what the AI
-              found versus what humans found. Too loud, and they dismissed the AI wholesale. Too quiet, and they
-              couldn&apos;t calibrate trust. I tested three levels:
+              Doctors and specialists both asked us to label what the AI found versus what a person found. Too loud,
+              and doctors dismissed the AI wholesale. Too quiet, and they couldn&apos;t tell what to double-check. I
+              tested three levels:
             </p>
           </div>
 
@@ -514,8 +514,8 @@ export default function ThreeMCaseStudy() {
           </div>
 
           <p className="type-h3 text-center text-gray-900 max-w-2xl mx-auto mt-12">
-            The middle ground existed. Finding it took <span style={{ color: primaryColor }}>behavioral evidence</span>,
-            not opinion.
+            Each round, I checked whether doctors still acted on what the AI found. Italics was the first version
+            where they did <span style={{ color: primaryColor }}>without extra training</span>.
           </p>
         </div>
       </section>
@@ -543,9 +543,10 @@ export default function ThreeMCaseStudy() {
           </cite>
         </div>
         <p className="type-body text-gray-600">
-          This work contributed to a <em>25% lift in chronic-condition diagnosis capture</em>, recovering millions of
-          dollars in missed diagnoses and contributing to 3M retaining major contracts from large world-class
-          healthcare organizations.
+          With the AI nudges I designed, the average chronic-condition HCC risk adjustment (RAF) score was{" "}
+          <em>25% higher than without them</em>. RAF is a weighted risk score, so a higher one means doctors documented
+          a more complete picture of each patient. My prototypes also helped 3M retain hospital contracts worth
+          millions, across apps used by 250,000+ clinicians.
         </p>
 
         {/* Adoption showcase */}
