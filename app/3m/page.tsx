@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { EyeOff, Layers, FileSpreadsheet } from "lucide-react"
+import { EyeOff, Layers, FileSpreadsheet, ShieldCheck, MonitorSmartphone, BarChart3, Compass } from "lucide-react"
 import Navbar from "@/components/navbar"
 import StrategyDiagram from "@/components/strategy-diagram"
 import DensityDiagram from "@/components/density-diagram"
@@ -230,39 +230,59 @@ export default function ThreeMCaseStudy() {
         </div>
       </section>
 
-      {/* ========== Takeaways (TL;DR for skimmers) ========== */}
+      {/* ========== Takeaways: each card links to the section that backs it up ========== */}
       <section className="max-w-6xl mx-auto px-6 pb-16">
-        <p className="type-eyebrow text-gray-500 mb-6 text-center">TL;DR</p>
+        <p className="type-eyebrow text-gray-500 mb-6 text-center">What to look for</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             {
-              title: "Designs AI people trust",
+              icon: ShieldCheck,
+              href: "#ai-trust",
+              title: "Designing AI people trust",
               body: "I tested three ways to label what the AI found. Italics was the one doctors still acted on, without extra training.",
             },
             {
-              title: "Builds the right thing for the context",
+              icon: MonitorSmartphone,
+              href: "#contexts",
+              title: "Building for the right context",
               body: "Same AI, two users: a glanceable widget for doctors mid-visit, and a dense workspace for specialists who sit with it all day.",
             },
             {
-              title: "Backs strategy with evidence",
+              icon: BarChart3,
+              href: "#strategy",
+              title: "Backing strategy with evidence",
               body: "Only about 20% of specialists worked from our worklist. I used that number to steer leadership away from rebuilding the tools they already used.",
             },
             {
-              title: "Comfortable with ambiguity",
-              body: "No medical training and no other designers on a team of about 30. I learned HCC coding from experts and set up my own research and analytics.",
+              icon: Compass,
+              href: "#problem",
+              title: "Embracing ambiguity",
+              body: "I joined with no medical training as the only designer on a team of about 30, so I learned HCC coding from experts and set up my own research.",
             },
           ].map((t) => (
-            <div key={t.title} className="rounded-xl border border-gray-200 bg-white p-6">
-              <span className="block w-6 h-1 rounded-full mb-4" style={{ backgroundColor: primaryColor }} />
+            <a
+              key={t.title}
+              href={t.href}
+              className="group flex flex-col rounded-xl border border-gray-200 bg-white p-6 transition-colors hover:border-gray-300 hover:shadow-md"
+            >
+              <span
+                className="flex items-center justify-center w-9 h-9 rounded-lg mb-4"
+                style={{ backgroundColor: `${primaryColor}14`, color: primaryColor }}
+              >
+                <t.icon className="w-[18px] h-[18px]" aria-hidden />
+              </span>
               <h3 className="type-h3 mb-2">{t.title}</h3>
-              <p className="type-small text-gray-600">{t.body}</p>
-            </div>
+              <p className="type-small text-gray-600 mb-4">{t.body}</p>
+              <span className="mt-auto type-caption font-medium group-hover:underline" style={{ color: primaryColor }}>
+                See how ↓
+              </span>
+            </a>
           ))}
         </div>
       </section>
 
       {/* ========== Before state (compact) ========== */}
-      <section className="w-full py-14 bg-gray-50 border-y border-gray-100">
+      <section id="problem" className="scroll-mt-20 w-full py-14 bg-gray-50 border-y border-gray-100">
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-5 gap-10 items-center">
           <div className="lg:col-span-3">
             <p className="type-eyebrow text-gray-500 mb-3">The problem</p>
@@ -364,8 +384,8 @@ export default function ThreeMCaseStudy() {
       </section>
 
       {/* ========== Research insight band ========== */}
-      <section
-        className="w-full py-20 transition-colors duration-500"
+      <section id="strategy"
+        className="scroll-mt-20 w-full py-20 transition-colors duration-500"
         style={{ backgroundColor: `${primaryColor}0A` }}
       >
         <div className="max-w-6xl mx-auto px-6">
@@ -449,7 +469,7 @@ export default function ThreeMCaseStudy() {
       </section>
 
       {/* ========== Two attention budgets ========== */}
-      <section className="w-full py-20 bg-gray-50 border-y border-gray-100">
+      <section id="contexts" className="scroll-mt-20 w-full py-20 bg-gray-50 border-y border-gray-100">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -475,8 +495,8 @@ export default function ThreeMCaseStudy() {
       </section>
 
       {/* ========== AI trust iterations ========== */}
-      <section
-        className="w-full py-20 transition-colors duration-500"
+      <section id="ai-trust"
+        className="scroll-mt-20 w-full py-20 transition-colors duration-500"
         style={{ backgroundColor: `${primaryColor}0A` }}
       >
         <div className="max-w-6xl mx-auto px-6">
