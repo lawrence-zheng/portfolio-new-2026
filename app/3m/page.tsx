@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { EyeOff, Layers, FileSpreadsheet } from "lucide-react"
+import { EyeOff, Layers, FileSpreadsheet, ShieldCheck, MonitorSmartphone, BarChart3, Compass } from "lucide-react"
 import Navbar from "@/components/navbar"
 import StrategyDiagram from "@/components/strategy-diagram"
 import DensityDiagram from "@/components/density-diagram"
@@ -152,23 +152,40 @@ export default function ThreeMCaseStudy() {
 
           <h1 className="type-h1 mb-6 fade-in">
             <span className="block">
-              3M&apos;s AI had the answers.
+              3M&apos;s AI could spot what was missing
             </span>
             <span className="block">
-              Clinicians had a workflow.
+              from a patient&apos;s chart.
             </span>
             <span
               className="block mt-4 type-h2"
               style={{ color: primaryColor }}
             >
-              I designed where the two meet.
+              I designed how clinicians act on it.
             </span>
           </h1>
 
-          <p className="type-body text-gray-700 max-w-2xl mb-12 fade-in">
-            After I redesigned how clinicians review its suggestions, 3M&apos;s AI saw 25% more of its flagged
-            diagnoses accepted, recovering millions of dollars more in missed billing.
+          <p className="type-body text-gray-700 max-w-2xl mb-10 fade-in">
+            But its findings landed as a flat list specialists had to sort by hand, and as nudges where doctors
+            couldn&apos;t tell the AI&apos;s flags from a person&apos;s. As the only designer and researcher
+            on a team of about 30, I redesigned both ends. With the nudges I designed, the average HCC risk
+            adjustment (RAF) score came out 25% higher than without them.
           </p>
+
+          {/* Quick facts: one row on desktop, 2x2 on phones */}
+          <dl className="grid grid-cols-2 md:grid-cols-4 w-full max-w-4xl mb-12 rounded-xl border border-gray-200 bg-white/70 backdrop-blur text-left divide-gray-200 fade-in [&>div]:px-5 [&>div]:py-4 [&>div:nth-child(odd)]:border-r [&>div:nth-child(-n+2)]:border-b md:[&>div:nth-child(-n+2)]:border-b-0 md:[&>div:not(:last-child)]:border-r">
+            {[
+              { label: "Role", value: "Sole UX designer and researcher" },
+              { label: "Team", value: "About 30 across engineering, product, QA and support" },
+              { label: "Timeline", value: "Jul 2020 to Aug 2022" },
+              { label: "Outcome", value: "25% higher average risk score" },
+            ].map((f) => (
+              <div key={f.label} className="border-gray-200">
+                <dt className="type-eyebrow text-gray-500 mb-1">{f.label}</dt>
+                <dd className="type-small text-gray-900">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         {/* ========== Playground (overlapping hero fade) ========== */}
@@ -228,28 +245,100 @@ export default function ThreeMCaseStudy() {
         </div>
       </section>
 
+      {/* ========== Takeaways: each card links to the section that backs it up ========== */}
+      <section className="max-w-6xl mx-auto px-6 pb-16">
+        <p className="type-eyebrow text-gray-500 mb-6 text-center">Highlights</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            {
+              icon: ShieldCheck,
+              href: "#ai-trust",
+              preview: <AiProvenanceMockup variant="italic" label="AI-found diagnoses shown in italics" />,
+              title: "Designing AI people trust",
+              body: "I tested three ways to label what the AI found. Italics was the one doctors still acted on, without extra training.",
+            },
+            {
+              icon: MonitorSmartphone,
+              href: "#contexts",
+              preview: <DensityDiagram primaryColor={primaryColor} />,
+              title: "Building for the right context",
+              body: "Same AI, two users: a glanceable widget for doctors mid-visit, and a dense workspace for specialists who sit with it all day.",
+            },
+            {
+              icon: BarChart3,
+              href: "#strategy",
+              preview: (
+                <Image src="/3m/integrations-3.png" alt="Epic at the center of the specialist's tool ecosystem, with our app as one supporting node" width={3072} height={2210} className="w-full h-auto" />
+              ),
+              title: "Backing strategy with evidence",
+              body: "Only about 20% of specialists worked from our worklist. I used that number to steer leadership away from rebuilding the tools they already used.",
+            },
+            {
+              icon: Compass,
+              href: "#problem",
+              preview: (
+                <Image src="/3m/before-flat-list-trim.png" alt="The legacy flat list of AI findings I started from" width={799} height={678} className="w-full h-auto grayscale" />
+              ),
+              title: "Embracing ambiguity",
+              body: "I joined with no medical training as the only designer on a team of about 30, so I learned HCC coding from experts and set up my own research.",
+            },
+          ].map((t) => (
+            <a
+              key={t.title}
+              href={t.href}
+              className="group relative flex flex-col rounded-xl border border-gray-200 bg-white p-6 transition-colors hover:border-gray-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-300"
+            >
+              {/* Media slot: icon by default; hovering or focusing the card fades in a preview from the
+                  section it links to. Touch screens can't hover, so they show the preview from the start. */}
+              <span
+                aria-hidden
+                className="relative block h-40 -mx-2 -mt-2 mb-5 overflow-hidden rounded-lg"
+                style={{ backgroundColor: `${primaryColor}0D` }}
+              >
+                <span className="absolute inset-0 flex items-center justify-center" style={{ color: primaryColor }}>
+                  <t.icon className="w-8 h-8" />
+                </span>
+                <span className="absolute inset-0 bg-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none">
+                  <span className="block origin-top-left scale-[0.62] w-[161%]">{t.preview}</span>
+                </span>
+                <span
+                  className="absolute right-2 bottom-2 flex items-center justify-center w-7 h-7 rounded-md bg-white/90 shadow-sm opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none"
+                  style={{ color: primaryColor }}
+                >
+                  <t.icon className="w-4 h-4" />
+                </span>
+              </span>
+              <h3 className="type-h3 mb-2">{t.title}</h3>
+              <p className="type-small text-gray-600 mb-4">{t.body}</p>
+              <span className="mt-auto type-caption font-medium group-hover:underline" style={{ color: primaryColor }}>
+                See how ↓
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
       {/* ========== Before state (compact) ========== */}
-      <section className="w-full py-14 bg-gray-50 border-y border-gray-100">
+      <section id="problem" className="scroll-mt-20 w-full py-14 bg-gray-50 border-y border-gray-100">
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-5 gap-10 items-center">
           <div className="lg:col-span-3">
             <p className="type-eyebrow text-gray-500 mb-3">The problem</p>
             <h2 className="type-h2 mb-4">
-              AI output without <span style={{ color: primaryColor }}>information hierarchy</span> is just more work,
-              particularly in a complex space like medical billing
+              AI findings without <span style={{ color: primaryColor }}>information hierarchy</span> left specialists
+              to do the sorting themselves
             </h2>
             <p className="type-body text-gray-600 mb-5">
-              3M&apos;s AI-based HCC Management software (dating back to 2016) scans medical documentation and prior
-              billing to identify evidence of missed diagnoses. The evidence is reviewed by specialists before being
-              forwarded to doctors.
+              3M&apos;s HCC Management software (dating back to 2016) uses AI to scan medical documentation and prior
+              billing for evidence of missed diagnoses. Documentation specialists review that evidence before it goes
+              to doctors.
             </p>
             <p className="type-body text-gray-600 mb-5">
-              Prior to the redesign I worked on, the AI just showed each finding as an identical row in a table, which
-              was inefficient for medical specialists to work from.
+              Before my redesign, every finding showed up as an identical row in a table, so specialists had no way
+              to tell which ones mattered.
             </p>
             <p className="type-body text-gray-600">
-              I worked with subject matter experts (learning the ropes how HCC medical coding works) and conducted
-              contextual inquiries, shadowing medical documentation specialists to identify problems and
-              opportunities.
+              I worked with subject matter experts (learning the ropes of how HCC medical coding works) and shadowed
+              documentation specialists at their desks to see where the time went.
             </p>
           </div>
           <div className="lg:col-span-2">
@@ -332,8 +421,8 @@ export default function ThreeMCaseStudy() {
       </section>
 
       {/* ========== Research insight band ========== */}
-      <section
-        className="w-full py-20 transition-colors duration-500"
+      <section id="strategy"
+        className="scroll-mt-20 w-full py-20 transition-colors duration-500"
         style={{ backgroundColor: `${primaryColor}0A` }}
       >
         <div className="max-w-6xl mx-auto px-6">
@@ -383,13 +472,13 @@ export default function ThreeMCaseStudy() {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <p className="type-eyebrow text-gray-500 mb-3">The redesign</p>
           <h2 className="type-h2">
-            Meeting clinicians where they work
+            Plugging into the lists specialists already use
           </h2>
           <p className="type-body text-gray-600 mt-4">
             After testing prototypes with engineering stakeholders and vocal power users, I gave the flat diagnosis
             list the hierarchy it was missing: HCC grouping and status at a glance. Then, rather than competing with
-            team leads&apos; lists, I pushed leadership toward smaller changes that plug into them, earning power
-            users major time savings at a fraction of the engineering cost.
+            team leads&apos; lists, I pushed leadership toward smaller changes that plug into them, which cost far
+            less engineering time than rebuilding those lists inside our app.
           </p>
         </div>
 
@@ -417,7 +506,7 @@ export default function ThreeMCaseStudy() {
       </section>
 
       {/* ========== Two attention budgets ========== */}
-      <section className="w-full py-20 bg-gray-50 border-y border-gray-100">
+      <section id="contexts" className="scroll-mt-20 w-full py-20 bg-gray-50 border-y border-gray-100">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -430,9 +519,9 @@ export default function ThreeMCaseStudy() {
                 the same AI also surfaces nudges to doctors <em>mid-visit, while a patient sits across from them</em>.
               </p>
               <p className="type-body text-gray-600">
-                I led both ends: a compact desktop widget that earns a glance without competing with the patient, and
-                the dense review workspace it hands off to. Same engine, opposite information densities, because the
-                attention economics of the two users are opposite.
+                I designed both ends: a compact desktop widget a doctor can read at a glance without turning away from
+                the patient, and the dense review workspace specialists sit with all day. Same AI, opposite
+                information density, because one user has seconds and the other has a whole shift.
               </p>
             </div>
             <div>
@@ -443,8 +532,8 @@ export default function ThreeMCaseStudy() {
       </section>
 
       {/* ========== AI trust iterations ========== */}
-      <section
-        className="w-full py-20 transition-colors duration-500"
+      <section id="ai-trust"
+        className="scroll-mt-20 w-full py-20 transition-colors duration-500"
         style={{ backgroundColor: `${primaryColor}0A` }}
       >
         <div className="max-w-6xl mx-auto px-6">
@@ -454,9 +543,9 @@ export default function ThreeMCaseStudy() {
               How loudly should the AI announce itself?
             </h2>
             <p className="type-body text-gray-600 mt-4">
-              Meeting clinicians where they are includes their trust posture. Doctors asked us to label what the AI
-              found versus what humans found. Too loud, and they dismissed the AI wholesale. Too quiet, and they
-              couldn&apos;t calibrate trust. I tested three levels:
+              Doctors and specialists both asked us to label what the AI found versus what a person found. Too loud,
+              and doctors dismissed the AI wholesale. Too quiet, and they couldn&apos;t tell what to double-check. I
+              tested three levels:
             </p>
           </div>
 
@@ -514,8 +603,8 @@ export default function ThreeMCaseStudy() {
           </div>
 
           <p className="type-h3 text-center text-gray-900 max-w-2xl mx-auto mt-12">
-            The middle ground existed. Finding it took <span style={{ color: primaryColor }}>behavioral evidence</span>,
-            not opinion.
+            Each round, I checked whether doctors still acted on what the AI found. Italics was the first version
+            where they did <span style={{ color: primaryColor }}>without extra training</span>.
           </p>
         </div>
       </section>
@@ -543,9 +632,10 @@ export default function ThreeMCaseStudy() {
           </cite>
         </div>
         <p className="type-body text-gray-600">
-          This work contributed to a <em>25% lift in chronic-condition diagnosis capture</em>, recovering millions of
-          dollars in missed diagnoses and contributing to 3M retaining major contracts from large world-class
-          healthcare organizations.
+          With the AI nudges I designed, the average chronic-condition HCC risk adjustment (RAF) score was{" "}
+          <em>25% higher than without them</em>. RAF is a weighted risk score, so a higher one means doctors documented
+          a more complete picture of each patient. My prototypes also helped 3M retain hospital contracts worth
+          millions, across apps used by 250,000+ clinicians.
         </p>
 
         {/* Adoption showcase */}

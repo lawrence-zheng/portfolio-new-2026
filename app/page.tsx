@@ -293,18 +293,7 @@ export default function Home() {
       backgroundImage: "/project thumbnails/delallo background.png",
       screenImage: "/project thumbnails/delallo screen large.png",
       // pixelThumb: "/pixel-thumbs/delallo.png",
-      stats: [
-        {
-          icon: "/placeholder-2n36l.png",
-          value: "5,000+",
-          label: "Gift boxes shipped",
-        },
-        {
-          icon: "/placeholder-9msup.png",
-          value: "92%",
-          label: "Avg. family engagement",
-        },
-      ],
+      stats: [],
       categories: ["b2c", "social"],
       logo: "/delallo-logo.png",
     },
