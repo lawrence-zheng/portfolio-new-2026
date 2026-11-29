@@ -232,30 +232,38 @@ export default function ThreeMCaseStudy() {
 
       {/* ========== Takeaways: each card links to the section that backs it up ========== */}
       <section className="max-w-6xl mx-auto px-6 pb-16">
-        <p className="type-eyebrow text-gray-500 mb-6 text-center">What to look for</p>
+        <p className="type-eyebrow text-gray-500 mb-6 text-center">Highlights</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             {
               icon: ShieldCheck,
               href: "#ai-trust",
+              preview: <AiProvenanceMockup variant="italic" label="AI-found diagnoses shown in italics" />,
               title: "Designing AI people trust",
               body: "I tested three ways to label what the AI found. Italics was the one doctors still acted on, without extra training.",
             },
             {
               icon: MonitorSmartphone,
               href: "#contexts",
+              preview: <DensityDiagram primaryColor={primaryColor} />,
               title: "Building for the right context",
               body: "Same AI, two users: a glanceable widget for doctors mid-visit, and a dense workspace for specialists who sit with it all day.",
             },
             {
               icon: BarChart3,
               href: "#strategy",
+              preview: (
+                <Image src="/3m/integrations-3.png" alt="Epic at the center of the specialist's tool ecosystem, with our app as one supporting node" width={3072} height={2210} className="w-full h-auto" />
+              ),
               title: "Backing strategy with evidence",
               body: "Only about 20% of specialists worked from our worklist. I used that number to steer leadership away from rebuilding the tools they already used.",
             },
             {
               icon: Compass,
               href: "#problem",
+              preview: (
+                <Image src="/3m/before-flat-list-trim.png" alt="The legacy flat list of AI findings I started from" width={799} height={678} className="w-full h-auto grayscale" />
+              ),
               title: "Embracing ambiguity",
               body: "I joined with no medical training as the only designer on a team of about 30, so I learned HCC coding from experts and set up my own research.",
             },
@@ -263,13 +271,27 @@ export default function ThreeMCaseStudy() {
             <a
               key={t.title}
               href={t.href}
-              className="group flex flex-col rounded-xl border border-gray-200 bg-white p-6 transition-colors hover:border-gray-300 hover:shadow-md"
+              className="group relative flex flex-col rounded-xl border border-gray-200 bg-white p-6 transition-colors hover:border-gray-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-300"
             >
+              {/* Media slot: icon by default; hovering or focusing the card fades in a preview from the
+                  section it links to. Touch screens can't hover, so they show the preview from the start. */}
               <span
-                className="flex items-center justify-center w-9 h-9 rounded-lg mb-4"
-                style={{ backgroundColor: `${primaryColor}14`, color: primaryColor }}
+                aria-hidden
+                className="relative block h-40 -mx-2 -mt-2 mb-5 overflow-hidden rounded-lg"
+                style={{ backgroundColor: `${primaryColor}0D` }}
               >
-                <t.icon className="w-[18px] h-[18px]" aria-hidden />
+                <span className="absolute inset-0 flex items-center justify-center" style={{ color: primaryColor }}>
+                  <t.icon className="w-8 h-8" />
+                </span>
+                <span className="absolute inset-0 bg-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none">
+                  <span className="block origin-top-left scale-[0.62] w-[161%]">{t.preview}</span>
+                </span>
+                <span
+                  className="absolute right-2 bottom-2 flex items-center justify-center w-7 h-7 rounded-md bg-white/90 shadow-sm opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none"
+                  style={{ color: primaryColor }}
+                >
+                  <t.icon className="w-4 h-4" />
+                </span>
               </span>
               <h3 className="type-h3 mb-2">{t.title}</h3>
               <p className="type-small text-gray-600 mb-4">{t.body}</p>
