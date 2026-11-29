@@ -165,12 +165,27 @@ export default function ThreeMCaseStudy() {
             </span>
           </h1>
 
-          <p className="type-body text-gray-700 max-w-2xl mb-12 fade-in">
+          <p className="type-body text-gray-700 max-w-2xl mb-10 fade-in">
             But its findings landed as a flat list specialists had to sort by hand, and as nudges where doctors
             couldn&apos;t tell the AI&apos;s flags from a person&apos;s. As the only designer and researcher
             on a team of about 30, I redesigned both ends. With the nudges I designed, the average HCC risk
             adjustment (RAF) score came out 25% higher than without them.
           </p>
+
+          {/* Quick facts: one row on desktop, 2x2 on phones */}
+          <dl className="grid grid-cols-2 md:grid-cols-4 w-full max-w-4xl mb-12 rounded-xl border border-gray-200 bg-white/70 backdrop-blur text-left divide-gray-200 fade-in [&>div]:px-5 [&>div]:py-4 [&>div:nth-child(odd)]:border-r [&>div:nth-child(-n+2)]:border-b md:[&>div:nth-child(-n+2)]:border-b-0 md:[&>div:not(:last-child)]:border-r">
+            {[
+              { label: "Role", value: "Sole UX designer and researcher" },
+              { label: "Team", value: "About 30 across engineering, product, QA and support" },
+              { label: "Timeline", value: "Jul 2020 to Aug 2022" },
+              { label: "Outcome", value: "25% higher average risk score" },
+            ].map((f) => (
+              <div key={f.label} className="border-gray-200">
+                <dt className="type-eyebrow text-gray-500 mb-1">{f.label}</dt>
+                <dd className="type-small text-gray-900">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         {/* ========== Playground (overlapping hero fade) ========== */}
