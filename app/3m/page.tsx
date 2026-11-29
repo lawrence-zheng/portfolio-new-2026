@@ -152,23 +152,24 @@ export default function ThreeMCaseStudy() {
 
           <h1 className="type-h1 mb-6 fade-in">
             <span className="block">
-              Helped doctors capture a more complete picture
+              3M&apos;s AI could spot what was missing
             </span>
             <span className="block">
-              of patients&apos; chronic conditions,
+              from a patient&apos;s chart.
             </span>
             <span
               className="block mt-4 type-h2"
               style={{ color: primaryColor }}
             >
-              raising the average risk score 25%
+              I designed how clinicians act on it.
             </span>
           </h1>
 
           <p className="type-body text-gray-700 max-w-2xl mb-12 fade-in">
-            25% higher average HCC risk adjustment (RAF) score with the AI nudges I designed vs. without. I was
-            the only designer and researcher on a team of about 30, working on both the nudges doctors see and the
-            app specialists use to review what the AI found.
+            But its findings landed as a flat list specialists had to sort by hand, and as nudges where doctors
+            couldn&apos;t tell the AI&apos;s flags from a person&apos;s. As the only designer and researcher
+            on a team of about 30, I redesigned both ends. With the nudges I designed, the average HCC risk
+            adjustment (RAF) score came out 25% higher than without them.
           </p>
         </div>
 
@@ -226,6 +227,37 @@ export default function ThreeMCaseStudy() {
             </a>
           </div>
 
+        </div>
+      </section>
+
+      {/* ========== Takeaways (TL;DR for skimmers) ========== */}
+      <section className="max-w-6xl mx-auto px-6 pb-16">
+        <p className="type-eyebrow text-gray-500 mb-6 text-center">TL;DR</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            {
+              title: "Designs AI people trust",
+              body: "I tested three ways to label what the AI found. Italics was the one doctors still acted on, without extra training.",
+            },
+            {
+              title: "Builds the right thing for the context",
+              body: "Same AI, two users: a glanceable widget for doctors mid-visit, and a dense workspace for specialists who sit with it all day.",
+            },
+            {
+              title: "Backs strategy with evidence",
+              body: "Only about 20% of specialists worked from our worklist. I used that number to steer leadership away from rebuilding the tools they already used.",
+            },
+            {
+              title: "Comfortable with ambiguity",
+              body: "No medical training and no other designers on a team of about 30. I learned HCC coding from experts and set up my own research and analytics.",
+            },
+          ].map((t) => (
+            <div key={t.title} className="rounded-xl border border-gray-200 bg-white p-6">
+              <span className="block w-6 h-1 rounded-full mb-4" style={{ backgroundColor: primaryColor }} />
+              <h3 className="type-h3 mb-2">{t.title}</h3>
+              <p className="type-small text-gray-600">{t.body}</p>
+            </div>
+          ))}
         </div>
       </section>
 

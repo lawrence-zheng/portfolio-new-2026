@@ -123,11 +123,11 @@ export default function Home() {
   function getHeroHeadlineByTab(tabName: string): string {
     switch (tabName) {
       case "ux-research":
-        return "Starts by watching people work"
+        return "Drives deep-rooted empathy"
       case "ui-engineering":
-        return "Programmer turned designer"
+        return "Brings technical proficiency"
       default:
-        return "Designs AI people want to work with"
+        return "Creates clarity from chaos"
     }
   }
 
@@ -163,13 +163,13 @@ export default function Home() {
   const allProjectsData: ProjectData[] = [
     {
       id: "3m",
-      title: "Helped doctors capture a more complete picture of patients' chronic conditions, raising the average risk score 25%",
-      shortTitle: "Helping doctors capture a more complete picture of patients' chronic conditions",
+      title: "Reimagining human-AI collaboration to boost patient care for millions",
+      shortTitle: "Reshaping clinical AI to be human-first at 3M",
       company: "3M",
       description:
-        "I was the sole UX designer and researcher on 3M's clinical AI apps: the nudges doctors see mid-visit, and the workspace where documentation specialists review what the AI found.",
+        "I led end-to-end UX design and research for 3M's clinical AI suite, cutting the time clinicians spend revising notes so they get more time with patients.",
       shortDescription:
-        "Designed the AI nudges and review tools behind a 25% higher average risk score, in apps used by 250,000+ clinicians.",
+        "End-to-end UX for clinical AI applications that cut daily note-revision time for 250,000+ clinicians.",
       image: "/mmodal-mockup.png",
       imageAlt: "3M AI clinical documentation interface showing diagnostic code suggestions",
       backgroundImage: "/project thumbnails/mmodal background.png",
@@ -179,12 +179,12 @@ export default function Home() {
         {
           icon: "/dx-capture.png",
           value: "25%",
-          label: "Higher average HCC risk score (RAF)",
+          label: "Increase in DX capture",
         },
         {
           icon: "/clinicians.png",
           value: "250,000+",
-          label: "Clinicians reached",
+          label: "Clinicians giving better care",
         },
       ],
       categories: ["healthcare", "ai tools", "workflow tools", "b2b"],
@@ -293,18 +293,7 @@ export default function Home() {
       backgroundImage: "/project thumbnails/delallo background.png",
       screenImage: "/project thumbnails/delallo screen large.png",
       // pixelThumb: "/pixel-thumbs/delallo.png",
-      stats: [
-        {
-          icon: "/placeholder-2n36l.png",
-          value: "5,000+",
-          label: "Gift boxes shipped",
-        },
-        {
-          icon: "/placeholder-9msup.png",
-          value: "92%",
-          label: "Avg. family engagement",
-        },
-      ],
+      stats: [],
       categories: ["b2c", "social"],
       logo: "/delallo-logo.png",
     },
@@ -493,11 +482,11 @@ export default function Home() {
   const getHeroDescription = () => {
     switch (activeTab) {
       case "ux-research":
-        return "I've shadowed documentation specialists on hospital site visits, run about 30 interviews and classroom observations at a high school, and timed usability tests against competitor sites. I learn a specialized domain fast by asking the basic questions."
+        return "I have conducted deep qualitative studies into specialized domains like education, healthcare and government to get a better understand people's lived experiences and how I can augment spaces they work in or live in."
       case "ui-engineering":
-        return "I started in programming and machine learning before moving into design, and I write HTML, CSS, JavaScript and React. I built the interactive 3M demo on this site myself, and I talk feasibility with engineers early instead of after handoff."
+        return "I studied CS and data science, and I'm fluent in HTML/CSS/JS. My dev background enables me to collaborate smoothly with engineers, design with practicality in mind, and make the most out of cutting edge tools."
       default:
-        return 'I\'m a <span class="font-bold">Senior Product Designer</span> with 6+ years designing for human-AI interaction, from AI nudges for doctors at 3M to AI receptionists for small businesses at Smith.ai.'
+        return 'With over 5 years of experience as a <span class="font-bold">Senior Product Designer</span> driving end-to-end projects in fast-paced Agile teams, I embrace ambiguity in order to deliver powerful design solutions to complex systemic challenges.'
     }
   }
 
