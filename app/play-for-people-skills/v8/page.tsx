@@ -8,7 +8,7 @@ import { useState, type ReactNode } from "react"
 import "@/app/animations.css"
 import {
   QuickFacts, PrototypeFrame, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES, Shell,
-  ExpectedVsActual, Pitfalls, SdtGrid, HowToPlay, EmbeddedDesign, CardDecisions, GoalsBeforeAfter, Stat, Awards, ArtDirections, Learnings, DEFAULT_LEARNINGS, ClosingCTA,
+  ExpectedVsActual, Pitfalls, SdtGrid, HowToPlay, EmbeddedDesign, CardDecisions, GoalsBeforeAfter, Stat, Awards, Heuristics, ArtDirections, Learnings, DEFAULT_LEARNINGS, ClosingCTA,
 } from "@/components/pfps/kit"
 
 const c = TW.orangeText
@@ -232,6 +232,15 @@ export default function V8() {
           }
         />
         <ArtDirections accent={c} />
+      </Section>
+
+      <Section id="guide" tone="cream">
+        <SectionHead
+          eyebrow="Bonus deck"
+          title="10 heuristics from our design guide"
+          intro={<p>The rules we learned for making games teens want to play. Flip a card for the idea and the evidence behind it.</p>}
+        />
+        <Heuristics accent={c} />
       </Section>
 
       <Learnings accent={c} items={DEFAULT_LEARNINGS} />

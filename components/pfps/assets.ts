@@ -64,19 +64,65 @@ export const IMG = {
   protoOffice: a("proto-office.webp", 1280, 800, "Office art direction: memo paper and hiring-committee labels"),
 } satisfies Record<string, Asset>
 
-/** The ten heuristics from the design guide, in the guide's order, with their icon tiles. */
-export const HEURISTICS = [
-  "Promote active thinking",
-  "Create distance from daily life",
-  "Leverage love for competition",
-  "Give a sense of anticipation",
-  "Stimulate social connection",
-  "Play first, explain later",
-  "Keep stakes low",
-  "Give teens freedom and autonomy",
-  "Respect teens for their maturity",
-  "Make it fun and silly",
-].map((title, i) => ({ title, img: a(`heuristic-${i + 1}.webp`, 280, 232, `Design guide icon: ${title}`) }))
+/**
+ * The ten heuristics from the Play For People Skills design guide (playforpeopleskills.com), in the guide's order.
+ * Art and the overview/recommendation wording come from that site. Each evidence line is backed by Lawrence's
+ * own case study material: research findings, playtest feedback, or how Terrible Workers applies it.
+ */
+export type Heuristic = {
+  n: number
+  title: string
+  need: "Autonomy" | "Competence" | "Relatedness" | "Fun"
+  img: Asset
+  overview: string
+  tip: string
+  evidence: { kind: "Research" | "Playtest" | "In the game"; text: string }
+}
+
+const h = (n: number, size = 480) => a(`heuristics/h${n}.webp`, n === 7 ? 138 : size, n === 7 ? 135 : size, "")
+
+export const HEURISTICS: Heuristic[] = [
+  { n: 1, title: "Give teens freedom and autonomy", need: "Autonomy", img: h(1),
+    overview: "Feeling forced into an activity turns it into a chore instead of real engagement.",
+    tip: "Use metaphors and roles to shift attitudes from a third-person view, instead of calling out behavior.",
+    evidence: { kind: "Research", text: "Students said they'd only use a self-improvement app if a teacher made them." } },
+  { n: 2, title: "Create distance from daily life", need: "Fun", img: h(2),
+    overview: "Handle serious topics indirectly, so students feel safe instead of confronted.",
+    tip: "Make learning less “work-related” by adding make-believe.",
+    evidence: { kind: "Research", text: "Over half the students still wrote grade goals in my bucket list app." } },
+  { n: 3, title: "Keep stakes low", need: "Competence", img: h(3),
+    overview: "A safe space to experiment, without fear of failure, is where real learning happens.",
+    tip: "Keep activities short, and don't grade them.",
+    evidence: { kind: "Research", text: "Activities pushed by adults felt high pressure in our early prototype tests." } },
+  { n: 4, title: "Play first, explain later", need: "Fun", img: h(4),
+    overview: "Students are less likely to join anything labeled “educational”, so let them discover the point.",
+    tip: "Let students reflect on the activity on their own before explaining it.",
+    evidence: { kind: "Research", text: "“Educational games give the vibe of something my mom would force me to play!” (student)" } },
+  { n: 5, title: "Make it fun and silly", need: "Fun", img: h(5),
+    overview: "When students joke and laugh, it stops feeling like a chore, and they come back willingly.",
+    tip: "Don't make the learning goal explicit right away.",
+    evidence: { kind: "Playtest", text: "“This game is so fun!! I would love to play it after Thanksgiving dinner!” (student)" } },
+  { n: 6, title: "Stimulate social connection", need: "Relatedness", img: h(6),
+    overview: "Belonging boosts motivation, but tech-based socializing can leave teens feeling disconnected.",
+    tip: "Challenge students socially, but don't push them to talk to total strangers.",
+    evidence: { kind: "Playtest", text: "Our client saw students “totally, authentically engaged” with the game." } },
+  { n: 7, title: "Give a sense of anticipation and surprise", need: "Fun", img: h(7),
+    overview: "Surprise and replayability break the routine and make students want to come back.",
+    tip: "Build in “create your own” moments, like wild cards in Uno.",
+    evidence: { kind: "In the game", text: "Wild cards let players write their own skill or trait." } },
+  { n: 8, title: "Respect teens for their maturity", need: "Autonomy", img: h(8),
+    overview: "Activities that feel made for little kids are demotivating for teens.",
+    tip: "Avoid cute visuals and patronizing language.",
+    evidence: { kind: "Playtest", text: "Teens called our comic-book font childish, so we switched to a plain sans." } },
+  { n: 9, title: "Leverage love for competition", need: "Relatedness", img: h(9),
+    overview: "Light competition adds excitement and purpose, and keeps teens engaged longer.",
+    tip: "Keep the challenge fair, and put enjoyment ahead of winning.",
+    evidence: { kind: "In the game", text: "Each round, the boss hires one candidate, and players collect the jobs they win." } },
+  { n: 10, title: "Promote active thinking during gameplay", need: "Competence", img: h(10),
+    overview: "Strategy, decisions and collaboration build people skills without anyone getting bored.",
+    tip: "Give clear instructions, then feedback and rewards.",
+    evidence: { kind: "In the game", text: "Players pick the two cards that best fit the job, then argue their case out loud." } },
+]
 
 /** Brand colors pulled from the Terrible Workers cards and the Booklet prototype. */
 export const TW = {

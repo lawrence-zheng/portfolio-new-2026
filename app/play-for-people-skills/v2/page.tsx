@@ -5,7 +5,7 @@ import { FlaskConical, Gamepad2, LineChart } from "lucide-react"
 import "@/app/animations.css"
 import {
   Shell, ProjectChip, QuickFacts, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES,
-  ExpectedVsActual, Pitfalls, SdtGrid, HowToPlay, EmbeddedDesign, GoalsBeforeAfter, Stat, Awards, Learnings, ClosingCTA,
+  ExpectedVsActual, Pitfalls, SdtGrid, HowToPlay, EmbeddedDesign, GoalsBeforeAfter, Stat, Awards, Heuristics, Learnings, ClosingCTA,
 } from "@/components/pfps/kit"
 
 const c = TW.orangeText
@@ -228,6 +228,15 @@ export default function V2() {
         <div className="mt-10">
           <Awards accent={c} />
         </div>
+      </Section>
+
+      <Section id="guide" tone="gray">
+        <SectionHead
+          eyebrow="What we learned, packaged"
+          title="10 heuristics so others don't have to flop first"
+          intro={<p>We turned six months of research, including the flop, into a design guide for educators and designers. Tap a card to flip it.</p>}
+        />
+        <Heuristics accent={c} />
       </Section>
 
       <Learnings

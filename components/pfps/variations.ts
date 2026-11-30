@@ -14,7 +14,7 @@ export const VARIATIONS: Variation[] = [
       o: ["Pair with V9's toggle to get skim and depth", "Swap a Highlight for the art directions to show 2026 craft"],
       t: ["Reads like a well-made template, not a memorable one", "No sample size next to 2.15x; a sharp reviewer will ask"],
     },
-    changed: ["Bigger card art in “how a round works” (all variations)", "Heuristics grid made compact to shorten the page", "Quick facts no longer say it's still selling (unconfirmed)"],
+    changed: ["Heuristics are now flip cards with the guide's art and an evidence line each (all variations; added to V2, V5, V8)", "Bigger card art in “how a round works” (all variations)", "Heuristics grid made compact to shorten the page", "Quick facts no longer say it's still selling (unconfirmed)"],
   },
   {
     n: 2,

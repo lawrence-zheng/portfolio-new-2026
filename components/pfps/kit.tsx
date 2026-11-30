@@ -602,15 +602,115 @@ export function Stat({ value, label, accent, dark }: { value: ReactNode; label: 
   )
 }
 
-export function Heuristics({ accent, compact }: { accent: string; compact?: boolean }) {
+const NEED_COLOR: Record<string, string> = { Autonomy: "#2F4FA8", Competence: "#1F7A6B", Relatedness: "#A8432F", Fun: "#9A6B12" }
+const EVIDENCE_LABEL = { Research: "From research", Playtest: "From playtests", "In the game": "In Terrible Workers" }
+
+/** One heuristic as a flash card: art + title on the front; click (or Enter/Space) to flip to the idea, a tip and evidence. */
+function HeuristicCard({ h, flipped, onFlip }: { h: (typeof HEURISTICS)[number]; flipped: boolean; onFlip: () => void }) {
+  const tag = NEED_COLOR[h.need]
   return (
-    <div className={`grid gap-3 ${compact ? "grid-cols-2 sm:grid-cols-5" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"}`}>
-      {HEURISTICS.map((h) => (
-        <div key={h.title} className="rounded-lg border border-gray-200 bg-white overflow-hidden">
-          <Image src={h.img.src} alt={h.img.alt} width={h.img.w} height={h.img.h} className="w-full h-auto" />
-          {!compact && <p className="sr-only">{h.title}</p>}
-        </div>
-      ))}
+    <button
+      type="button"
+      onClick={onFlip}
+      aria-pressed={flipped}
+      aria-label={`${h.title}. ${flipped ? "Showing details" : "Show details"}`}
+      className="group block w-full text-left [perspective:1200px] focus-visible:outline-none"
+    >
+      <span
+        className={`relative block aspect-[5/7] w-full transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none ${
+          flipped ? "[transform:rotateY(180deg)]" : "group-hover:-translate-y-1"
+        }`}
+      >
+        {/* Front */}
+        <span className="absolute inset-0 flex flex-col rounded-2xl border border-gray-200 bg-white p-3 shadow-sm group-hover:shadow-md group-focus-visible:ring-2 group-focus-visible:ring-gray-400 [backface-visibility:hidden]">
+          <span className="flex items-center justify-between mb-2">
+            <span className="font-mono text-[11px] text-gray-400">{String(h.n).padStart(2, "0")}/10</span>
+            <span className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: tag }}>
+              {h.need}
+            </span>
+          </span>
+          <span className="relative flex-1 min-h-0 rounded-xl bg-[#EEF2FB]">
+            <Image src={h.img.src} alt="" width={h.img.w} height={h.img.h} className="absolute inset-0 h-full w-full object-contain p-3" />
+          </span>
+          <span className="block font-sans font-semibold text-[15px] leading-snug text-gray-900 mt-3 min-h-[2.6em]">{h.title}</span>
+          <span className="block text-[11px] text-gray-400 mt-1">Tap to flip ↻</span>
+        </span>
+        {/* Back */}
+        <span className="absolute inset-0 flex flex-col rounded-2xl p-4 text-white shadow-md [backface-visibility:hidden] [transform:rotateY(180deg)] overflow-hidden" style={{ backgroundColor: "#1F2A5C" }}>
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-white/60 mb-1">
+            {String(h.n).padStart(2, "0")} · {h.need}
+          </span>
+          <span className="block text-[13px] leading-snug text-white/90">{h.overview}</span>
+          <span className="block text-[12.5px] leading-snug text-white/75 mt-2">
+            <span className="font-semibold text-white">Try: </span>
+            {h.tip}
+          </span>
+          <span className="mt-auto block rounded-lg bg-white/10 p-2.5">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider mb-0.5" style={{ color: TW.lime }}>
+              {EVIDENCE_LABEL[h.evidence.kind]}
+            </span>
+            <span className="block text-[12px] leading-snug text-white">{h.evidence.text}</span>
+          </span>
+        </span>
+      </span>
+    </button>
+  )
+}
+
+/** The design guide's 10 heuristics as flip cards, with a filter by need and a flip-all toggle. */
+export function Heuristics({ accent }: { accent: string; compact?: boolean }) {
+  const [open, setOpen] = useState<Set<number>>(new Set())
+  const [need, setNeed] = useState<string>("All")
+  const needs = ["All", "Autonomy", "Competence", "Relatedness", "Fun"]
+  const shown = HEURISTICS.filter((h) => need === "All" || h.need === need)
+  const allOpen = shown.every((h) => open.has(h.n))
+  const toggle = (n: number) =>
+    setOpen((s) => {
+      const next = new Set(s)
+      next.has(n) ? next.delete(n) : next.add(n)
+      return next
+    })
+  return (
+    <div>
+      <div className="flex flex-wrap items-center gap-2 mb-5">
+        {needs.map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setNeed(k)}
+            aria-pressed={need === k}
+            className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${need === k ? "text-white border-transparent" : "bg-white text-gray-600 border-gray-200 hover:border-gray-300"}`}
+            style={need === k ? { backgroundColor: accent } : undefined}
+          >
+            {k}
+            {k !== "All" && <span className="opacity-60"> ({HEURISTICS.filter((h) => h.need === k).length})</span>}
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => setOpen(allOpen ? new Set() : new Set(HEURISTICS.map((h) => h.n)))}
+          className="ml-auto text-xs font-medium underline underline-offset-2"
+          style={{ color: accent }}
+        >
+          {allOpen ? "Flip all back" : "Flip all"}
+        </button>
+      </div>
+      {/* Phones and tablets: a swipeable deck. Desktop: a grid of five. */}
+      <div className="-mx-6 px-6 flex gap-3 overflow-x-auto snap-x snap-mandatory pb-3 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible">
+        {shown.map((h) => (
+          <div key={h.n} className="w-[230px] shrink-0 snap-start lg:w-auto">
+            <HeuristicCard h={h} flipped={open.has(h.n)} onFlip={() => toggle(h.n)} />
+          </div>
+        ))}
+      </div>
+      <p className="lg:hidden type-caption text-gray-400 mt-1">Swipe for more →</p>
+      <p className="type-caption text-gray-500 mt-4">
+        From our design guide at{" "}
+        <a href="https://www.playforpeopleskills.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+          playforpeopleskills.com
+        </a>
+        , grouped by the Self Determination Theory need each one serves (plus fun).
+      </p>
     </div>
   )
 }

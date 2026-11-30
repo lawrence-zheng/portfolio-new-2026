@@ -6,7 +6,7 @@ import { Gamepad2, Brain, LineChart, Package } from "lucide-react"
 import "@/app/animations.css"
 import {
   Shell, QuickFacts, PrototypeFrame, Highlights, Section, Pic, IMG, TW, QuoteFrom, QUOTES,
-  ExpectedVsActual, Pitfalls, SdtGrid, EmbeddedDesign, CardDecisions, GoalsBeforeAfter, Awards, ArtDirections, Learnings, DEFAULT_LEARNINGS, ClosingCTA,
+  ExpectedVsActual, Pitfalls, SdtGrid, EmbeddedDesign, CardDecisions, GoalsBeforeAfter, Awards, Heuristics, ArtDirections, Learnings, DEFAULT_LEARNINGS, ClosingCTA,
 } from "@/components/pfps/kit"
 
 const c = TW.orangeText
@@ -162,6 +162,13 @@ export default function V5() {
         <div className="mt-10">
           <ArtDirections accent={TW.ink} />
         </div>
+      </Section>
+
+      <Section id="f5b" tone="cream">
+        <Fig n="5b" label="the guide" title="10 rules for games teens will play">
+          <p>We condensed our research into a design guide for educators and designers. Tap a card to flip it.</p>
+        </Fig>
+        <Heuristics accent={TW.ink} />
       </Section>
 
       <Learnings accent={c} items={DEFAULT_LEARNINGS} title="fig. 6 — what I took away" />
