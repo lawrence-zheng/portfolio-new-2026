@@ -17,6 +17,9 @@ import Navbar from "@/components/navbar"
 import { useColorContext } from "@/context/color-context"
 import PasswordProtection from "@/components/password-protection"
 import "@/styles/case-study.css"
+import { CASE_STUDIES } from "@/lib/case-studies"
+
+const TITLE = CASE_STUDIES["icpsr-project"]
 
 function IcpsrProject() {
   // Use the color context
@@ -424,12 +427,13 @@ function IcpsrProject() {
         <div className="max-w-7xl mx-auto px-6 py-8">
           {/* Centered logo and title */}
           <div className="flex flex-col items-center mb-10">
-            <div className="h-6 mb-4">
+            <div className="flex items-center gap-2.5 mb-6">
               <Image src="/icpsr_logo.svg" alt="ICPSR logo" width={90} height={24} className="h-6 w-auto" />
+              <span className="type-caption text-gray-600">{TITLE.field}</span>
             </div>
-            <h1 className="text-3xl md:text-4xl font-serif font-normal uppercase tracking-tight leading-tight text-center">
-              Modernizing a Search Page to Increase Efficiency by 60%
-            </h1>
+            {/* Headline and dek match the homepage card word for word (lib/case-studies.ts) */}
+            <h1 className="type-h1 text-center max-w-4xl mb-4">{TITLE.headline}</h1>
+            <p className="type-body text-gray-700 text-center max-w-2xl">{TITLE.dek}</p>
           </div>
 
           {/* 3-column layout for project details */}

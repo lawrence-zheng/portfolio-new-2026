@@ -10,8 +10,11 @@ import DensityDiagram from "@/components/density-diagram"
 import AiProvenanceMockup from "@/components/ai-provenance-mockups"
 import TermTooltip, { TOOLTIP_BUBBLE, TOOLTIP_POINTER } from "@/components/term-tooltip"
 import { useColorContext } from "@/context/color-context"
+import { CASE_STUDIES } from "@/lib/case-studies"
 import "@/app/animations.css"
 import "@/styles/case-study.css"
+
+const TITLE = CASE_STUDIES["3m"]
 
 const DEMO = {
   src: "/3m-demo/HCC%20Review%20Modernized.dc.html?patient=1",
@@ -147,30 +150,13 @@ export default function ThreeMCaseStudy() {
           {/* Project chip */}
           <div className="inline-flex items-center gap-2.5 bg-white/80 backdrop-blur border border-gray-200 px-4 py-1.5 rounded-full mb-8 fade-in">
             <Image src="/3M_wordmark.svg" alt="3M logo" width={32} height={14} className="h-3.5 w-auto" />
-            <span className="type-caption text-gray-600">M*Modal · Enterprise healthcare AI · 2 years</span>
+            <span className="type-caption text-gray-600">{TITLE.field}</span>
           </div>
 
-          <h1 className="type-h1 mb-6 fade-in">
-            <span className="block">
-              3M&apos;s AI could spot what was missing
-            </span>
-            <span className="block">
-              from a patient&apos;s chart.
-            </span>
-            <span
-              className="block mt-4 type-h2"
-              style={{ color: primaryColor }}
-            >
-              I designed how clinicians act on it.
-            </span>
-          </h1>
+          {/* Headline and dek match the homepage card word for word (lib/case-studies.ts) */}
+          <h1 className="type-h1 mb-6 fade-in max-w-4xl">{TITLE.headline}</h1>
 
-          <p className="type-body text-gray-700 max-w-2xl mb-10 fade-in">
-            But its findings landed as a flat list specialists had to sort by hand, and as nudges where doctors
-            couldn&apos;t tell the AI&apos;s flags from a person&apos;s. As the only designer and researcher
-            on a team of about 30, I redesigned both ends. With the nudges I designed, the average HCC risk
-            adjustment (RAF) score came out 25% higher than without them.
-          </p>
+          <p className="type-body text-gray-700 max-w-2xl mb-10 fade-in">{TITLE.dek}</p>
 
           {/* Quick facts: one row on desktop, 2x2 on phones */}
           <dl className="grid grid-cols-2 md:grid-cols-4 w-full max-w-4xl mb-12 rounded-xl border border-gray-200 bg-white/70 backdrop-blur text-left divide-gray-200 fade-in [&>div]:px-5 [&>div]:py-4 [&>div:nth-child(odd)]:border-r [&>div:nth-child(-n+2)]:border-b md:[&>div:nth-child(-n+2)]:border-b-0 md:[&>div:not(:last-child)]:border-r">
@@ -178,7 +164,7 @@ export default function ThreeMCaseStudy() {
               { label: "Role", value: "Sole UX designer and researcher" },
               { label: "Team", value: "About 30 across engineering, product, QA and support" },
               { label: "Timeline", value: "Jul 2020 to Aug 2022" },
-              { label: "Outcome", value: "25% higher average risk score" },
+              { label: "Outcome", value: "25% higher average chronic-condition score" },
             ].map((f) => (
               <div key={f.label} className="border-gray-200">
                 <dt className="type-eyebrow text-gray-500 mb-1">{f.label}</dt>
