@@ -5,11 +5,11 @@ import type { ReactNode } from "react"
 import Image from "next/image"
 import "@/app/animations.css"
 import {
-  Shell, QuickFacts, PrototypeFrame, Section, SectionHead, Pic, IMG, TW, QUOTES, type Asset,
+  C, SOFT, LIGHT, DEEP, Shell, QuickFacts, PrototypeFrame, Section, SectionHead, Pic, IMG, TW, QUOTES, type Asset,
   ExpectedVsActual, SdtGrid, HowToPlay, EmbeddedDesign, CardDecisions, GoalsBeforeAfter, Stat, Awards, Heuristics, ArtDirections, Learnings, DEFAULT_LEARNINGS, ClosingCTA,
 } from "@/components/pfps/kit"
 
-const c = TW.orangeText
+const c = C
 
 /** One beat of the conversation: their words on the left, my response on the right. */
 function Beat({
@@ -58,13 +58,13 @@ export default function V10() {
   return (
     <Shell n={10} name="In their words" accent={c}>
       <div className="pt-16 px-2 md:px-4">
-      <section className="text-white rounded-3xl" style={{ backgroundColor: TW.ink }}>
+      <section className="text-white rounded-3xl" style={{ backgroundColor: DEEP }}>
         <div className="max-w-5xl mx-auto px-6 pt-14 pb-12 flex flex-col items-center text-center">
           <p className="type-eyebrow text-white/50 mb-6">A high schooler, when we asked about educational games</p>
           <h1 className="type-h1 mb-6 fade-in">
             &ldquo;They give the vibe of something my mom would force me to play.&rdquo;
           </h1>
-          <p className="type-h2 mb-8 fade-in" style={{ color: TW.lime }}>
+          <p className="type-h2 mb-8 fade-in" style={{ color: LIGHT }}>
             So I designed one that doesn&apos;t feel like that.
           </p>
           <p className="type-body text-white/75 max-w-2xl mb-10 fade-in">
@@ -163,7 +163,7 @@ export default function V10() {
           it felt childish.
         </p>
       </Beat>
-      <div className="w-full pb-16" style={{ backgroundColor: TW.cream }}>
+      <div className="w-full pb-16" style={{ backgroundColor: SOFT }}>
         <div className="max-w-6xl mx-auto px-6 space-y-12">
           <HowToPlay accent={c} />
           <EmbeddedDesign accent={c} />

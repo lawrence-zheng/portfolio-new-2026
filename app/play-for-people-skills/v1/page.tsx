@@ -2,19 +2,19 @@
 
 /** V1 · Classic: the 3M case study structure, ported as closely as possible. */
 import { Brain, FlaskConical, LineChart, Package } from "lucide-react"
-import { useColorContext } from "@/context/color-context"
 import "@/app/animations.css"
 import {
-  Shell, ProjectChip, QuickFacts, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, QuoteFrom, QUOTES,
+  tint, C, HERO_BG, Shell, ProjectChip, QuickFacts, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, QuoteFrom, QUOTES,
   ExpectedVsActual, Pitfalls, SdtGrid, HowToPlay, EmbeddedDesign, CardDecisions, GoalsBeforeAfter, Stat, Heuristics,
   Awards, ArtDirections, Learnings, DEFAULT_LEARNINGS, ClosingCTA,
 } from "@/components/pfps/kit"
 
+const c = C
+
 export default function V1() {
-  const { primaryColor: c } = useColorContext()
-  return (
+    return (
     <Shell n={1} name="Classic" accent={c}>
-      <section style={{ background: "linear-gradient(to bottom, #f0f9ff, white)" }}>
+      <section style={{ background: HERO_BG }}>
         <div className="max-w-5xl mx-auto px-6 pt-24 pb-10 flex flex-col items-center text-center">
           <ProjectChip />
           <h1 className="type-h1 mb-6 fade-in">

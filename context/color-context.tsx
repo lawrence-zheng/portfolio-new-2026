@@ -35,6 +35,8 @@ export function ColorProvider({ children }: { children: ReactNode }) {
   const [activeTab, setActiveTab] = useState<string>("product-design")
   const [primaryColor, setPrimaryColor] = useState<string>("#22A3B4") // Default teal
   const [isMounted, setIsMounted] = useState(false)
+  // True once the saved tab has been read, so the default never overwrites it on a full page load
+  const [hasLoadedSaved, setHasLoadedSaved] = useState(false)
 
   // Mark as mounted to prevent hydration issues
   useEffect(() => {
@@ -63,16 +65,17 @@ export function ColorProvider({ children }: { children: ReactNode }) {
     }
 
     // Save to localStorage for persistence (only after mounted)
-    if (isMounted && typeof window !== "undefined") {
+    if (hasLoadedSaved && typeof window !== "undefined") {
       localStorage.setItem("activeTab", activeTab)
     }
-  }, [activeTab, isMounted])
+  }, [activeTab, hasLoadedSaved])
 
   // Load the saved tab preference on initial render (only after mounted)
   useEffect(() => {
     if (isMounted && typeof window !== "undefined") {
       const savedTab = localStorage.getItem("activeTab") || "product-design"
       setActiveTab(savedTab)
+      setHasLoadedSaved(true)
     }
   }, [isMounted])
 

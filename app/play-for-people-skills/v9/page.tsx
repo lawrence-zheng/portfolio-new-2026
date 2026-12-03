@@ -6,16 +6,16 @@
  */
 import { useEffect, useState } from "react"
 import { Target, Lightbulb, Gamepad2, LineChart } from "lucide-react"
-import { useColorContext } from "@/context/color-context"
 import "@/app/animations.css"
 import {
-  Shell, ProjectChip, QuickFacts, PrototypeFrame, Section, SectionHead, Pic, IMG, QuoteFrom, QUOTES,
+  tint, C, HERO_BG, Shell, ProjectChip, QuickFacts, PrototypeFrame, Section, SectionHead, Pic, IMG, QuoteFrom, QUOTES,
   ExpectedVsActual, Pitfalls, SdtGrid, HowToPlay, EmbeddedDesign, CardDecisions, GoalsBeforeAfter, Awards, Heuristics, ArtDirections, Learnings, DEFAULT_LEARNINGS, ClosingCTA,
 } from "@/components/pfps/kit"
 
+const c = C
+
 export default function V9() {
-  const { primaryColor: c } = useColorContext()
-  const [full, setFull] = useState(false)
+    const [full, setFull] = useState(false)
 
   // Remember the reader's choice for this page (best effort; storage can be blocked).
   useEffect(() => {
@@ -39,7 +39,7 @@ export default function V9() {
 
   return (
     <Shell n={9} name="Quick read" accent={c}>
-      <section style={{ background: "linear-gradient(to bottom, #f0f9ff, white)" }}>
+      <section style={{ background: HERO_BG }}>
         <div className="max-w-5xl mx-auto px-6 pt-24 pb-8 flex flex-col items-center text-center">
           <ProjectChip />
           <h1 className="type-h1 mb-6 fade-in">
@@ -112,7 +112,7 @@ export default function V9() {
                 ["I let evidence change my mind", "My own prototype failed, and I followed the data somewhere none of us planned: a game."],
                 ["I ship and measure", "A measured 2.15x shift, 500+ copies sold, and a digital version in progress."],
               ].map(([t, d]) => (
-                <div key={t} className="rounded-xl border border-gray-200 p-6" style={{ backgroundColor: `${c}08` }}>
+                <div key={t} className="rounded-xl border border-gray-200 p-6" style={{ backgroundColor: tint(c, 4) }}>
                   <h3 className="type-h3 mb-2">{t}</h3>
                   <p className="type-small text-gray-600">{d}</p>
                 </div>

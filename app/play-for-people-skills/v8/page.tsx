@@ -7,11 +7,11 @@
 import { useState, type ReactNode } from "react"
 import "@/app/animations.css"
 import {
-  QuickFacts, PrototypeFrame, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES, Shell,
+  C, SOFT, tint, QuickFacts, PrototypeFrame, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES, Shell,
   ExpectedVsActual, Pitfalls, SdtGrid, HowToPlay, EmbeddedDesign, CardDecisions, GoalsBeforeAfter, Stat, Awards, Heuristics, ArtDirections, Learnings, DEFAULT_LEARNINGS, ClosingCTA,
 } from "@/components/pfps/kit"
 
-const c = TW.orangeText
+const c = C
 
 type Kind = "Skill" | "Trait" | "Sabotage" | "Job"
 const KIND: Record<Kind, { face: string; text: string; tag: string; back: string }> = {
@@ -64,7 +64,7 @@ function PlayCard({ kind, front, back, href, tilt }: { kind: Kind; front: string
 export default function V8() {
   return (
     <Shell n={8} name="Here's my hand" accent={c}>
-      <section style={{ backgroundColor: TW.cream }}>
+      <section style={{ backgroundColor: SOFT }}>
         <div className="max-w-6xl mx-auto px-6 pt-24 pb-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div>
             <p className="type-eyebrow text-gray-500 mb-4">Terrible Workers · Play For People Skills · 2023 to now</p>
@@ -220,7 +220,7 @@ export default function V8() {
         </div>
       </Section>
 
-      <Section tone="tint" accent={TW.lime}>
+      <Section tone="tint" accent={c}>
         <SectionHead
           eyebrow="Next round"
           title="Taking it digital"

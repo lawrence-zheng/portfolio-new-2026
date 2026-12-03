@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * Building blocks for the Play For People Skills case study variations (/play-for-people-skills/v1-v10).
+ * Building blocks for the Play For People Skills case study variations (/play-for-people-skills/v1-v11).
  * The layout follows the 3M case study: hero, quick-facts strip, embedded prototype, Highlights cards
  * that link to sections, then the story. Every block takes an `accent` so variations can swap palettes.
  * Facts used here are only the ones confirmed in project files (career/about-lawrence.md).
@@ -11,7 +11,27 @@ import Image from "next/image"
 import Link from "next/link"
 import Navbar from "@/components/navbar"
 import { TOOLTIP_BUBBLE, TOOLTIP_POINTER } from "@/components/term-tooltip"
+import { useColorContext } from "@/context/color-context"
 import { IMG, HEURISTICS, TW, type Asset } from "./assets"
+
+/**
+ * Site theme, same as the 3M case study: the accent follows the color the visitor picked on the homepage
+ * (teal, sunset orange or evening purple). Shell writes these as CSS variables, so blocks and pages can use
+ * them without prop drilling: --pf-c accent, --pf-soft pale tint, --pf-light light tint (for text on dark),
+ * --pf-deep dark shade (dark panels), --pf-top hero gradient top.
+ */
+export const C = "var(--pf-c)"
+export const SOFT = "var(--pf-soft)"
+export const LIGHT = "var(--pf-light)"
+export const DEEP = "var(--pf-deep)"
+export const HERO_BG = "linear-gradient(to bottom, var(--pf-top), white)"
+/** Mix a color with white. Works with CSS variables, unlike hex alpha suffixes. */
+export const tint = (color: string, pct: number) => `color-mix(in srgb, ${color} ${pct}%, white)`
+
+const HERO_TOP: Record<string, string> = { "ux-research": "#fdf0e6", "ui-engineering": "#e6e9fd" }
+function themeVars(primary: string, tab: string) {
+  return `main{--pf-c:${primary};--pf-soft:color-mix(in srgb,${primary} 8%,white);--pf-light:color-mix(in srgb,${primary} 40%,white);--pf-deep:color-mix(in srgb,${primary} 30%,#0b0f14);--pf-top:${HERO_TOP[tab] ?? "#f0f9ff"};}main em{color:var(--pf-c);}`
+}
 
 export { IMG, HEURISTICS, TW }
 export type { Asset }
@@ -65,11 +85,11 @@ export function Section({
     tone === "gray"
       ? { backgroundColor: "#F9FAFB" }
       : tone === "tint"
-        ? { backgroundColor: `${accent ?? TW.lime}14` }
+        ? { backgroundColor: tint(accent ?? C, 8) }
         : tone === "ink"
-          ? { backgroundColor: TW.ink }
+          ? { backgroundColor: DEEP }
           : tone === "cream"
-            ? { backgroundColor: TW.cream }
+            ? { backgroundColor: SOFT }
             : undefined
   return (
     <section
@@ -265,7 +285,7 @@ export function PrototypeFrame({
           target="_blank"
           rel="noopener noreferrer"
           className="ml-auto shrink-0 text-xs md:text-sm font-medium hover:underline"
-          style={{ color: dark ? TW.lime : accent }}
+          style={{ color: dark ? LIGHT : accent }}
         >
           Play full screen ↗
         </a>
@@ -319,7 +339,7 @@ export function Highlights({
             href={t.href}
             className="group relative flex flex-col rounded-xl border border-gray-200 bg-white p-6 transition-colors hover:border-gray-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-300"
           >
-            <span aria-hidden className="relative block h-40 -mx-2 -mt-2 mb-5 overflow-hidden rounded-lg" style={{ backgroundColor: `${accent}12` }}>
+            <span aria-hidden className="relative block h-40 -mx-2 -mt-2 mb-5 overflow-hidden rounded-lg" style={{ backgroundColor: tint(accent, 7) }}>
               <span className="absolute inset-0 flex items-center justify-center" style={{ color: accent }}>
                 <t.icon className="w-8 h-8" />
               </span>
@@ -410,8 +430,8 @@ export function ExpectedVsActual({ accent }: { accent: string }) {
           people skills those dreams need.
         </p>
       </div>
-      <div className="rounded-xl border border-gray-200 border-t-2 bg-white p-6" style={{ borderTopColor: TW.orange }}>
-        <p className="type-eyebrow mb-2" style={{ color: TW.orangeText }}>
+      <div className="rounded-xl border border-gray-200 border-t-2 bg-white p-6" style={{ borderTopColor: C }}>
+        <p className="type-eyebrow mb-2" style={{ color: C }}>
           What actually happened
         </p>
         <p className="type-h3 mb-3">&ldquo;I want to get an A on the next math test&rdquo;</p>
@@ -434,8 +454,8 @@ export function Pitfalls({ accent }: { accent?: string }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {PITFALLS.map((p, i) => (
-        <div key={p.label} className="rounded-xl border border-gray-200 border-t-2 bg-white p-6" style={{ borderTopColor: accent ?? TW.orange }}>
-          <p className="font-mono text-xs font-semibold mb-2" style={{ color: accent ?? TW.orangeText }}>
+        <div key={p.label} className="rounded-xl border border-gray-200 border-t-2 bg-white p-6" style={{ borderTopColor: accent ?? C }}>
+          <p className="font-mono text-xs font-semibold mb-2" style={{ color: accent ?? C }}>
             0{i + 1}
           </p>
           <h3 className="type-h3 mb-2">{p.label}</h3>
@@ -473,7 +493,7 @@ export function SdtGrid({ accent, showMechanic = true, dark }: { accent: string;
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {SDT.map((s) => (
         <div key={s.need} className={`rounded-xl border p-6 ${dark ? "border-white/15 bg-white/5" : "border-gray-200 bg-white"}`}>
-          <h3 className="type-h3 mb-1" style={{ color: dark ? TW.lime : accent }}>
+          <h3 className="type-h3 mb-1" style={{ color: dark ? LIGHT : accent }}>
             {s.need}
           </h3>
           <p className={`type-small italic mb-4 ${dark ? "text-white/60" : "text-gray-500"}`}>&ldquo;{s.feel}&rdquo;</p>
@@ -527,7 +547,7 @@ export function HowToPlay({ accent }: { accent: string }) {
     <ol className="grid grid-cols-2 lg:grid-cols-4 gap-4">
       {steps.map((s) => (
         <li key={s.n} className="rounded-xl border border-gray-200 bg-white p-5 flex flex-col">
-          <div className="h-52 flex items-center justify-center mb-4 rounded-lg" style={{ backgroundColor: `${accent}10` }}>
+          <div className="h-52 flex items-center justify-center mb-4 rounded-lg" style={{ backgroundColor: tint(accent, 6) }}>
             <Image src={s.img.src} alt={s.img.alt} width={s.img.w} height={s.img.h} className="h-44 w-auto rounded-md shadow-md rotate-[-3deg]" />
           </div>
           <p className="font-mono text-xs font-semibold mb-1" style={{ color: accent }}>
@@ -594,7 +614,7 @@ export function GoalsBeforeAfter({ accent }: { accent: string }) {
 export function Stat({ value, label, accent, dark }: { value: ReactNode; label: ReactNode; accent: string; dark?: boolean }) {
   return (
     <div>
-      <div className="font-serif leading-none text-6xl md:text-7xl mb-2" style={{ color: dark ? TW.lime : accent }}>
+      <div className="font-serif leading-none text-6xl md:text-7xl mb-2" style={{ color: dark ? LIGHT : accent }}>
         {value}
       </div>
       <p className={`type-small max-w-[16rem] ${dark ? "text-white/70" : "text-gray-600"}`}>{label}</p>
@@ -629,14 +649,14 @@ function HeuristicCard({ h, flipped, onFlip }: { h: (typeof HEURISTICS)[number];
               {h.need}
             </span>
           </span>
-          <span className="relative flex-1 min-h-0 rounded-xl bg-[#EEF2FB]">
+          <span className="relative flex-1 min-h-0 rounded-xl" style={{ backgroundColor: SOFT }}>
             <Image src={h.img.src} alt="" width={h.img.w} height={h.img.h} className="absolute inset-0 h-full w-full object-contain p-3" />
           </span>
           <span className="block font-sans font-semibold text-[15px] leading-snug text-gray-900 mt-3 min-h-[2.6em]">{h.title}</span>
           <span className="block text-[11px] text-gray-400 mt-1">Tap to flip ↻</span>
         </span>
         {/* Back */}
-        <span className="absolute inset-0 flex flex-col rounded-2xl p-4 text-white shadow-md [backface-visibility:hidden] [transform:rotateY(180deg)] overflow-hidden" style={{ backgroundColor: "#1F2A5C" }}>
+        <span className="absolute inset-0 flex flex-col rounded-2xl p-4 text-white shadow-md [backface-visibility:hidden] [transform:rotateY(180deg)] overflow-hidden" style={{ backgroundColor: DEEP }}>
           <span className="text-[10px] font-semibold uppercase tracking-wider text-white/60 mb-1">
             {String(h.n).padStart(2, "0")} · {h.need}
           </span>
@@ -646,7 +666,7 @@ function HeuristicCard({ h, flipped, onFlip }: { h: (typeof HEURISTICS)[number];
             {h.tip}
           </span>
           <span className="mt-auto block rounded-lg bg-white/10 p-2.5">
-            <span className="block text-[10px] font-semibold uppercase tracking-wider mb-0.5" style={{ color: TW.lime }}>
+            <span className="block text-[10px] font-semibold uppercase tracking-wider mb-0.5" style={{ color: LIGHT }}>
               {EVIDENCE_LABEL[h.evidence.kind]}
             </span>
             <span className="block text-[12px] leading-snug text-white">{h.evidence.text}</span>
@@ -772,7 +792,7 @@ export function Learnings({ items, accent, title = "What this project taught me"
       </div>
       <div className={`grid grid-cols-1 ${items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"} gap-6`}>
         {items.map((l, i) => (
-          <div key={l.title} className="rounded-xl border border-gray-200 p-6" style={{ backgroundColor: `${accent}08` }}>
+          <div key={l.title} className="rounded-xl border border-gray-200 p-6" style={{ backgroundColor: tint(accent, 4) }}>
             <div className="font-mono text-xs font-semibold mb-3" style={{ color: accent }}>
               0{i + 1}
             </div>
@@ -803,13 +823,13 @@ export const DEFAULT_LEARNINGS = [
 export function ClosingCTA({ accent, title = "Want to hear how a round actually goes?", body, dark }: { accent: string; title?: string; body?: ReactNode; dark?: boolean }) {
   return (
     <section className="max-w-6xl mx-auto px-6 pb-20">
-      <div className="rounded-2xl px-8 py-14 text-center text-white" style={{ backgroundColor: dark ? TW.ink : accent }}>
+      <div className="rounded-2xl px-8 py-14 text-center text-white" style={{ backgroundColor: dark ? DEEP : accent }}>
         <h2 className="type-h2 mb-4">{title}</h2>
         <p className="type-body text-white/85 max-w-xl mx-auto mb-8">
           {body ?? "I'm happy to walk you through the playtests, the pivots and the parts that didn't work. Or play a round with me :)"}
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <Link href="/" className="px-6 py-3 bg-white rounded-md font-medium hover:opacity-90 transition-opacity" style={{ color: dark ? TW.ink : accent }}>
+          <Link href="/" className="px-6 py-3 bg-white rounded-md font-medium hover:opacity-90 transition-opacity" style={{ color: dark ? DEEP : accent }}>
             View more projects
           </Link>
           <a href="mailto:lxzhengdesign@gmail.com" className="px-6 py-3 border border-white/60 rounded-md font-medium text-white hover:bg-white/10 transition-colors">
@@ -822,18 +842,25 @@ export function ClosingCTA({ accent, title = "Want to hear how a round actually 
 }
 
 /** Floating pill on every variation so reviewers can hop between them. Not part of the design. */
-export function VariationBar({ n, name }: { n: number; name: string }) {
+const SWATCHES = [
+  { tab: "product-design", color: "#22A3B4", label: "Teal" },
+  { tab: "ux-research", color: "#d97944", label: "Sunset orange" },
+  { tab: "ui-engineering", color: "#4e3380", label: "Evening purple" },
+]
+
+export function VariationBar({ n, name, count = 11 }: { n: number; name: string; count?: number }) {
+  const { activeTab, setActiveTab } = useColorContext()
   return (
     <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-[60] max-w-[calc(100vw-24px)] rounded-full bg-[#23262B]/95 text-white text-xs shadow-xl backdrop-blur">
       <div className="px-3 py-1.5 flex items-center gap-3 overflow-x-auto">
-        <Link href="/play-for-people-skills/variations" className="shrink-0 font-semibold hover:underline" style={{ color: TW.lime }}>
+        <Link href="/play-for-people-skills/variations" className="shrink-0 font-semibold hover:underline" style={{ color: LIGHT }}>
           All
         </Link>
         <span className="shrink-0 text-white/70 hidden sm:inline">
           V{n} · {name}
         </span>
         <span className="flex gap-0.5 shrink-0">
-          {Array.from({ length: 10 }, (_, i) => i + 1).map((i) => (
+          {Array.from({ length: count }, (_, i) => i + 1).map((i) => (
             <Link
               key={i}
               href={`/play-for-people-skills/v${i}`}
@@ -844,16 +871,31 @@ export function VariationBar({ n, name }: { n: number; name: string }) {
             </Link>
           ))}
         </span>
+        <span className="flex gap-1.5 shrink-0 pl-2 border-l border-white/20" role="group" aria-label="Site color">
+          {SWATCHES.map((s) => (
+            <button
+              key={s.tab}
+              type="button"
+              title={`${s.label} (same switch as the homepage)`}
+              aria-label={s.label}
+              aria-pressed={activeTab === s.tab}
+              onClick={() => setActiveTab(s.tab)}
+              className={`w-4 h-4 rounded-full ${activeTab === s.tab ? "ring-2 ring-white ring-offset-1 ring-offset-[#23262B]" : "opacity-70 hover:opacity-100"}`}
+              style={{ backgroundColor: s.color }}
+            />
+          ))}
+        </span>
       </div>
     </div>
   )
 }
 
 /** Page wrapper: navbar, accent color for <em>, and the variation switcher. */
-export function Shell({ n, name, accent, children, bg = "bg-white" }: { n: number; name: string; accent: string; children: ReactNode; bg?: string }) {
+export function Shell({ n, name, children, bg = "bg-white" }: { n: number; name: string; accent?: string; children: ReactNode; bg?: string }) {
+  const { primaryColor, activeTab } = useColorContext()
   return (
-    <main className={`min-h-screen ${bg} text-black pb-12`}>
-      <style>{`main em { color: ${accent}; }`}</style>
+    <main className={`min-h-screen ${bg} text-black pb-12 [&_section]:transition-colors`}>
+      <style>{themeVars(primaryColor, activeTab)}</style>
       <Navbar />
       {children}
       <VariationBar n={n} name={name} />

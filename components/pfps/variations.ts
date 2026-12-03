@@ -1,4 +1,4 @@
-/** The ten case study variations, the angle each one tests, its SWOT, and what changed after review. */
+/** The 11 case study variations, the angle each one tests, its SWOT, and what changed after review. */
 export type Swot = { s: string[]; w: string[]; o: string[]; t: string[] }
 export type Variation = { n: number; name: string; angle: string; hero: string; swot: Swot; changed: string[] }
 
@@ -14,7 +14,7 @@ export const VARIATIONS: Variation[] = [
       o: ["Pair with V9's toggle to get skim and depth", "Swap a Highlight for the art directions to show 2026 craft"],
       t: ["Reads like a well-made template, not a memorable one", "No sample size next to 2.15x; a sharp reviewer will ask"],
     },
-    changed: ["Heuristics are now flip cards with the guide's art and an evidence line each (all variations; added to V2, V5, V8)", "Bigger card art in “how a round works” (all variations)", "Heuristics grid made compact to shorten the page", "Quick facts no longer say it's still selling (unconfirmed)"],
+    changed: ["All variations now follow the site color theme (teal, sunset orange or evening purple) like the 3M case study, with a color switch in the review bar", "Heuristics are now flip cards with the guide's art and an evidence line each (all variations; added to V2, V5, V8)", "Bigger card art in “how a round works” (all variations)", "Heuristics grid made compact to shorten the page", "Quick facts no longer say it's still selling (unconfirmed)"],
   },
   {
     n: 2,
@@ -132,5 +132,18 @@ export const VARIATIONS: Variation[] = [
       t: ["Lawrence's own design craft shows up late"],
     },
     changed: ["Dark hero is now an inset rounded panel so the navbar stays readable", "Cut the card-design block to shorten the page"],
+  },
+  {
+    n: 11,
+    name: "The pivot, for learners",
+    angle: "V2's six-chapter story (learner, flop, pivot, loop, proof, reach) told through V6's learning-product lens: motivation as the product, and the practice under each step of the core loop.",
+    hero: "I built an app to get teens dreaming past school. They filled it with math tests. So I designed learning that doesn't feel like learning.",
+    swot: {
+      s: ["Keeps V2's memorable flop-to-pivot arc and the skimmable journey strip", "Adds V6's core-loop diagram, the clearest proof of thinking like a learning-product designer", "Learnings speak directly to learning-app teams without a cover-letter closing"],
+      w: ["Longest hero line of the set", "The practice line under each loop step is my reading of the design; Lawrence should confirm"],
+      o: ["Strongest candidate for the Duolingo-style application", "Loop could animate as a real cycle"],
+      t: ["Two big ideas (the flop and the loop) compete for the reader's attention"],
+    },
+    changed: ["New: combines V2 and V6 after the review picked them as the strongest"],
   },
 ]

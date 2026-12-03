@@ -4,11 +4,11 @@
 import { Compass, Puzzle, Users, LineChart } from "lucide-react"
 import "@/app/animations.css"
 import {
-  Shell, ProjectChip, QuickFacts, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES,
+  C, SOFT, tint, HERO_BG, Shell, ProjectChip, QuickFacts, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES,
   ExpectedVsActual, HowToPlay, EmbeddedDesign, CardDecisions, GoalsBeforeAfter, Stat, Awards, Heuristics, Learnings, ClosingCTA,
 } from "@/components/pfps/kit"
 
-const c = TW.olive
+const c = C
 
 const MAP = [
   {
@@ -34,7 +34,7 @@ const MAP = [
 export default function V3() {
   return (
     <Shell n={3} name="Motivation design" accent={c}>
-      <section style={{ background: `linear-gradient(to bottom, ${TW.limeSoft}, white)` }}>
+      <section style={{ background: HERO_BG }}>
         <div className="max-w-5xl mx-auto px-6 pt-24 pb-10 flex flex-col items-center text-center">
           <ProjectChip />
           <h1 className="type-h1 mb-6 fade-in">
@@ -142,7 +142,7 @@ export default function V3() {
                 <p className="md:hidden type-eyebrow text-gray-400 mb-1">Apps</p>
                 <p className="type-small text-gray-500">{m.broke}</p>
               </div>
-              <div className="px-5 pb-5 md:py-5 md:border-l border-gray-200" style={{ backgroundColor: `${TW.lime}1A` }}>
+              <div className="px-5 pb-5 md:py-5 md:border-l border-gray-200" style={{ backgroundColor: SOFT }}>
                 <p className="md:hidden type-eyebrow mb-1 pt-3" style={{ color: c }}>
                   Game
                 </p>
@@ -153,7 +153,7 @@ export default function V3() {
         </div>
       </Section>
 
-      <Section id="game" tone="tint" accent={TW.lime}>
+      <Section id="game" tone="tint" accent={c}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-12">
           <SectionHead
             eyebrow="The game"

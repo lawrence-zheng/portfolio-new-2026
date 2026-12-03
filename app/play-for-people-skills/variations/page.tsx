@@ -1,10 +1,9 @@
 "use client"
 
-/** Review index for the ten Play For People Skills case study variations, with each one's SWOT. Not linked from the site. */
+/** Review index for the 11 Play For People Skills case study variations, with each one's SWOT. Not linked from the site. */
 import Link from "next/link"
 import Navbar from "@/components/navbar"
 import { VARIATIONS } from "@/components/pfps/variations"
-import { TW } from "@/components/pfps/assets"
 
 const SWOT_LABELS = [
   ["s", "Strengths", "#15803D"],
@@ -17,10 +16,10 @@ export default function Variations() {
   return (
     <main className="min-h-screen bg-white text-black">
       <Navbar />
-      <section style={{ backgroundColor: TW.limeSoft }}>
+      <section style={{ backgroundColor: "#f0f9ff" }}>
         <div className="max-w-5xl mx-auto px-6 pt-24 pb-12">
           <p className="type-eyebrow text-gray-500 mb-3">Draft review · not public</p>
-          <h1 className="type-h1 mb-4">Play For People Skills: 10 variations</h1>
+          <h1 className="type-h1 mb-4">Play For People Skills: 11 variations</h1>
           <p className="type-body text-gray-700 max-w-2xl">
             Same facts, same prototype, same 3M-style skeleton (hero, quick facts, playable prototype, Highlights, story). Each variation
             tests a different story angle or visual treatment. Under each one: a SWOT, and what changed after review.
@@ -33,7 +32,7 @@ export default function Variations() {
           <article key={v.n} className="rounded-2xl border border-gray-200 overflow-hidden">
             <div className="flex flex-col md:flex-row md:items-center gap-4 p-6 border-b border-gray-100">
               <div className="flex-1">
-                <p className="font-mono text-xs font-semibold mb-1" style={{ color: TW.olive }}>
+                <p className="font-mono text-xs font-semibold mb-1" style={{ color: "#1a7d8a" }}>
                   V{v.n}
                 </p>
                 <h2 className="type-h3 mb-1">{v.name}</h2>
@@ -43,7 +42,7 @@ export default function Variations() {
               <Link
                 href={`/play-for-people-skills/v${v.n}`}
                 className="shrink-0 self-start md:self-center px-5 py-2.5 rounded-md text-sm font-semibold text-white"
-                style={{ backgroundColor: TW.ink }}
+                style={{ backgroundColor: "#22A3B4" }}
               >
                 Open V{v.n} →
               </Link>

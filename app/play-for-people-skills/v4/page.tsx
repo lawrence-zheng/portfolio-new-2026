@@ -5,11 +5,11 @@ import { Rocket, Package, Trophy, MonitorSmartphone } from "lucide-react"
 import Image from "next/image"
 import "@/app/animations.css"
 import {
-  Shell, ProjectChip, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES,
+  C, LIGHT, DEEP, tint, Shell, ProjectChip, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES,
   Pitfalls, HowToPlay, CardDecisions, GoalsBeforeAfter, Awards, Heuristics, ArtDirections, Learnings, ClosingCTA,
 } from "@/components/pfps/kit"
 
-const c = TW.olive
+const c = C
 
 const NUMBERS = [
   { v: "22", l: "early prototypes before we pivoted to games" },
@@ -22,7 +22,7 @@ export default function V4() {
   return (
     <Shell n={4} name="Zero to one" accent={c}>
       <div className="pt-16 px-2 md:px-4">
-      <section className="text-white rounded-3xl" style={{ backgroundColor: TW.ink }}>
+      <section className="text-white rounded-3xl" style={{ backgroundColor: DEEP }}>
         <div className="max-w-5xl mx-auto px-6 pt-14 pb-12 flex flex-col items-center text-center">
           <ProjectChip>Founder · Terrible Workers · 2023 to now</ProjectChip>
           <h1 className="type-h1 mb-6 fade-in">
@@ -36,8 +36,8 @@ export default function V4() {
           </p>
           <dl className="grid grid-cols-2 md:grid-cols-4 gap-px w-full max-w-4xl rounded-xl overflow-hidden bg-white/10 fade-in">
             {NUMBERS.map((n) => (
-              <div key={n.l} className="px-5 py-5 text-left" style={{ backgroundColor: TW.ink }}>
-                <dt className="font-serif text-4xl leading-none mb-2" style={{ color: TW.lime }}>
+              <div key={n.l} className="px-5 py-5 text-left" style={{ backgroundColor: DEEP }}>
+                <dt className="font-serif text-4xl leading-none mb-2" style={{ color: LIGHT }}>
                   {n.v}
                 </dt>
                 <dd className="type-caption text-white/65">{n.l}</dd>
@@ -176,7 +176,7 @@ export default function V4() {
         </div>
       </Section>
 
-      <Section id="digital" tone="tint" accent={TW.lime}>
+      <Section id="digital" tone="tint" accent={c}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-12">
           <SectionHead
             eyebrow="Now"

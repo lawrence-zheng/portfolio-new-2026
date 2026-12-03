@@ -4,11 +4,11 @@
 import { Microscope, Lightbulb, FlaskConical, BadgeCheck } from "lucide-react"
 import "@/app/animations.css"
 import {
-  Shell, ProjectChip, QuickFacts, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES,
+  C, tint, HERO_BG, Shell, ProjectChip, QuickFacts, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES,
   ExpectedVsActual, Pitfalls, SdtGrid, HowToPlay, EmbeddedDesign, GoalsBeforeAfter, Awards, Heuristics, Learnings, ClosingCTA,
 } from "@/components/pfps/kit"
 
-const c = "#4338CA"
+const c = C
 
 const METHODS = [
   { k: "~30", t: "Interviews and classroom observations", d: "Teachers, students and the school counselor at South Fayette.", img: IMG.sfResearchSetup },
@@ -22,7 +22,7 @@ const METHODS = [
 export default function V7() {
   return (
     <Shell n={7} name="Evidence first" accent={c}>
-      <section style={{ background: "linear-gradient(to bottom, #EEF0FD, white)" }}>
+      <section style={{ background: HERO_BG }}>
         <div className="max-w-5xl mx-auto px-6 pt-24 pb-10 flex flex-col items-center text-center">
           <ProjectChip />
           <p className="type-eyebrow text-gray-500 mb-4 fade-in">“What is a goal you have for yourself?”</p>

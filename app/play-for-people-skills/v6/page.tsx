@@ -7,11 +7,11 @@
 import { Repeat, EyeOff, LineChart, BookOpen } from "lucide-react"
 import "@/app/animations.css"
 import {
-  Shell, ProjectChip, QuickFacts, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES,
+  C, tint, HERO_BG, Shell, ProjectChip, QuickFacts, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES,
   ExpectedVsActual, Pitfalls, SdtGrid, EmbeddedDesign, GoalsBeforeAfter, Stat, Heuristics, Awards, ArtDirections, Learnings, ClosingCTA,
 } from "@/components/pfps/kit"
 
-const c = "#3F7A23"
+const c = C
 
 const LOOP = [
   { step: "Draw a job", what: "The boss flips a job card: pilot, party planner, cat cafe manager.", practice: "Think about what a role actually needs from a person.", img: IMG.cardJob },
@@ -24,7 +24,7 @@ const LOOP = [
 export default function V6() {
   return (
     <Shell n={6} name="Learning by playing" accent={c}>
-      <section style={{ background: "linear-gradient(to bottom, #EEF6E6, white)" }}>
+      <section style={{ background: HERO_BG }}>
         <div className="max-w-5xl mx-auto px-6 pt-24 pb-10 flex flex-col items-center text-center">
           <ProjectChip />
           <h1 className="type-h1 mb-6 fade-in">
@@ -108,7 +108,7 @@ export default function V6() {
         <ol className="relative grid grid-cols-1 md:grid-cols-5 gap-4">
           {LOOP.map((l, i) => (
             <li key={l.step} className="relative rounded-xl border border-gray-200 bg-white p-5 flex flex-col">
-              <div className="h-28 flex items-center justify-center mb-4 rounded-lg" style={{ backgroundColor: `${c}10` }}>
+              <div className="h-28 flex items-center justify-center mb-4 rounded-lg" style={{ backgroundColor: tint(c, 6) }}>
                 <img src={l.img.src} alt={l.img.alt} className="h-24 w-auto rounded-md shadow-md -rotate-3" />
               </div>
               <p className="font-mono text-xs font-semibold mb-1" style={{ color: c }}>
@@ -181,7 +181,7 @@ export default function V6() {
         <Heuristics accent={c} />
       </Section>
 
-      <Section id="next" tone="tint" accent={TW.lime}>
+      <Section id="next" tone="tint" accent={c}>
         <SectionHead
           eyebrow="Reach"
           title="From one classroom to schools across the US, and now online"

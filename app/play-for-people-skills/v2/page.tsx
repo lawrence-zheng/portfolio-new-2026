@@ -4,11 +4,11 @@
 import { FlaskConical, Gamepad2, LineChart } from "lucide-react"
 import "@/app/animations.css"
 import {
-  Shell, ProjectChip, QuickFacts, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES,
+  C, tint, HERO_BG, SOFT, Shell, ProjectChip, QuickFacts, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, TW, QuoteFrom, QUOTES,
   ExpectedVsActual, Pitfalls, SdtGrid, HowToPlay, EmbeddedDesign, GoalsBeforeAfter, Stat, Awards, Heuristics, Learnings, ClosingCTA,
 } from "@/components/pfps/kit"
 
-const c = TW.orangeText
+const c = C
 
 const JOURNEY = [
   { k: "Research", v: "~30 interviews and observations", href: "#ch1" },
@@ -30,7 +30,7 @@ function Chapter({ n, title }: { n: number; title: string }) {
 export default function V2() {
   return (
     <Shell n={2} name="The pivot" accent={c}>
-      <section style={{ background: `linear-gradient(to bottom, #FDF1EA, white)` }}>
+      <section style={{ background: HERO_BG }}>
         <div className="max-w-5xl mx-auto px-6 pt-24 pb-10 flex flex-col items-center text-center">
           <ProjectChip />
           <h1 className="type-h1 mb-6 fade-in">
@@ -59,8 +59,8 @@ export default function V2() {
             <li key={j.k}>
               <a
                 href={j.href}
-                className={`block h-full rounded-xl border p-4 transition-shadow hover:shadow-md ${i === 2 ? "bg-[#FDF1EA]" : "bg-white"}`}
-                style={{ borderColor: i === 2 ? c : "#E5E7EB" }}
+                className={`block h-full rounded-xl border p-4 transition-shadow hover:shadow-md bg-white`}
+                style={{ borderColor: i === 2 ? c : "#E5E7EB", backgroundColor: i === 2 ? SOFT : undefined }}
               >
                 <span className="font-mono text-[11px] text-gray-400">0{i + 1}</span>
                 <span className="block type-h4 mt-1" style={i === 2 ? { color: c } : undefined}>
@@ -142,7 +142,7 @@ export default function V2() {
         </div>
       </Section>
 
-      <Section id="ch3" tone="tint" accent={TW.orange}>
+      <Section id="ch3" tone="tint" accent={c}>
         <Chapter n={3} title="The pivot" />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-12">
           <SectionHead

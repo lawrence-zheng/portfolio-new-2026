@@ -5,11 +5,11 @@ import type { ReactNode } from "react"
 import { Gamepad2, Brain, LineChart, Package } from "lucide-react"
 import "@/app/animations.css"
 import {
-  Shell, QuickFacts, PrototypeFrame, Highlights, Section, Pic, IMG, TW, QuoteFrom, QUOTES,
+  C, LIGHT, tint, Shell, QuickFacts, PrototypeFrame, Highlights, Section, Pic, IMG, TW, QuoteFrom, QUOTES,
   ExpectedVsActual, Pitfalls, SdtGrid, EmbeddedDesign, CardDecisions, GoalsBeforeAfter, Awards, Heuristics, ArtDirections, Learnings, DEFAULT_LEARNINGS, ClosingCTA,
 } from "@/components/pfps/kit"
 
-const c = TW.orangeText
+const c = C
 
 /** Section header in the prototype's voice: a mono "fig." label over a heavy sans headline. */
 function Fig({ n, label, title, children, dark }: { n: number | string; label: string; title: ReactNode; children?: ReactNode; dark?: boolean }) {
@@ -29,8 +29,8 @@ function Fig({ n, label, title, children, dark }: { n: number | string; label: s
 export default function V5() {
   return (
     <Shell n={5} name="Booklet" accent={c}>
-      <div className="fixed left-0 top-0 bottom-0 w-2 z-40" style={{ backgroundColor: TW.orange }} aria-hidden />
-      <section style={{ backgroundColor: TW.lime }}>
+      <div className="fixed left-0 top-0 bottom-0 w-2 z-40" style={{ backgroundColor: C }} aria-hidden />
+      <section style={{ backgroundColor: tint(C, 22) }}>
         <div className="max-w-5xl mx-auto px-6 pt-28 pb-10 flex flex-col items-center text-center">
           <p className="font-mono text-sm text-[#23262B]/70 mb-4">Terrible Workers · Play For People Skills · 2023 to now</p>
           <h1 className="font-sans font-extrabold uppercase tracking-tight text-[#23262B] text-5xl md:text-7xl leading-[0.95] mb-6 fade-in">
@@ -47,7 +47,7 @@ export default function V5() {
           </p>
         </div>
         <div id="demo" className="max-w-6xl mx-auto px-4 md:px-6 pb-12 scroll-mt-20">
-          <PrototypeFrame accent={TW.ink} />
+          <PrototypeFrame accent={c} />
         </div>
         <div className="max-w-5xl mx-auto px-6 pb-16 flex justify-center">
           <QuickFacts />
@@ -56,7 +56,7 @@ export default function V5() {
 
       <div className="pt-16" />
       <Highlights
-        accent={TW.olive}
+        accent={c}
         label="fig. 0 — the cheat sheet"
         items={[
           { icon: Brain, href: "#f2", preview: IMG.sdtIdeation, cover: true, title: "Designing for motivation", body: "Self Determination Theory showed us what our apps were missing: choice, safety to fail, and friends." },
@@ -106,7 +106,7 @@ export default function V5() {
       </Section>
 
       <Section id="f3" tone="ink">
-        <Fig n={3} label="the game" dark title={<>A job interview <span style={{ color: TW.lime }}>you&apos;re terrible for</span></>}>
+        <Fig n={3} label="the game" dark title={<>A job interview <span style={{ color: LIGHT }}>you&apos;re terrible for</span></>}>
           <p>
             The boss flips a job card. Everyone pitches themselves with two cards from their hand, then sabotages a rival with a red card.
             The boss hires. I made the first version on paper, alone, to show the team we didn&apos;t need months in Unity.
@@ -147,7 +147,7 @@ export default function V5() {
         </div>
       </Section>
 
-      <Section id="f5" tone="tint" accent={TW.lime}>
+      <Section id="f5" tone="tint" accent={c}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-10">
           <Fig n={5} label="after the capstone" title="It shipped. It's going digital.">
             <p>
@@ -160,7 +160,7 @@ export default function V5() {
         </div>
         <Awards accent={c} />
         <div className="mt-10">
-          <ArtDirections accent={TW.ink} />
+          <ArtDirections accent={c} />
         </div>
       </Section>
 
@@ -168,7 +168,7 @@ export default function V5() {
         <Fig n="5b" label="the guide" title="10 rules for games teens will play">
           <p>We condensed our research into a design guide for educators and designers. Tap a card to flip it.</p>
         </Fig>
-        <Heuristics accent={TW.ink} />
+        <Heuristics accent={c} />
       </Section>
 
       <Learnings accent={c} items={DEFAULT_LEARNINGS} title="fig. 6 — what I took away" />
