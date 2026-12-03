@@ -17,13 +17,15 @@ import CompositeThumbnail from "@/components/composite-thumbnail"
 import AboutMe from "@/components/about-me"
 import PasswordModal from "@/components/password-modal"
 import { isCaseStudyUnlocked } from "@/lib/case-study-access"
+import { CASE_STUDIES, caseStudyLabel } from "@/lib/case-studies"
 
 // Define project data with categories for filtering
 interface ProjectData {
   id: string
-  title: string
-  /** Concise title used in the compressed card layout */
+  /** Card title. For written case studies it comes from lib/case-studies.ts so it matches the page H1. */
   shortTitle: string
+  /** "Company · Field" eyebrow, shared with the case study page */
+  label?: string
   company?: string
   description: string
   /** One-line description used in the compressed card layout */
@@ -163,13 +165,11 @@ export default function Home() {
   const allProjectsData: ProjectData[] = [
     {
       id: "3m",
-      title: "Reimagining human-AI collaboration to boost patient care for millions",
-      shortTitle: "Reshaping clinical AI to be human-first at 3M",
+      shortTitle: CASE_STUDIES["3m"].headline,
+      label: caseStudyLabel(CASE_STUDIES["3m"]),
       company: "3M",
-      description:
-        "I led end-to-end UX design and research for 3M's clinical AI suite, cutting the time clinicians spend revising notes so they get more time with patients.",
-      shortDescription:
-        "End-to-end UX for clinical AI applications that cut daily note-revision time for 250,000+ clinicians.",
+      description: CASE_STUDIES["3m"].dek,
+      shortDescription: CASE_STUDIES["3m"].dek,
       image: "/mmodal-mockup.png",
       imageAlt: "3M AI clinical documentation interface showing diagnostic code suggestions",
       backgroundImage: "/project thumbnails/mmodal background.png",
@@ -179,7 +179,7 @@ export default function Home() {
         {
           icon: "/dx-capture.png",
           value: "25%",
-          label: "Increase in DX capture",
+          label: "Higher chronic-condition score",
         },
         {
           icon: "/clinicians.png",
@@ -193,7 +193,6 @@ export default function Home() {
       id: "govini",
       comingSoon: true,
       hidden: true,
-      title: "Modernizing U.S. government data workflows for critical defense operations",
       shortTitle: "Modernizing U.S. defense data workflows",
       company: "Govini",
       description:
@@ -223,13 +222,11 @@ export default function Home() {
       id: "play-for-people-skills",
       comingSoon: true,
       hidden: true,
-      title: "Creating a social game to unlock student learning motivation",
-      shortTitle: "A social game that unlocks student motivation",
+      shortTitle: CASE_STUDIES["play-for-people-skills"].headline,
+      label: caseStudyLabel(CASE_STUDIES["play-for-people-skills"]),
       company: "Play for People Skills",
-      description:
-        "After researching and testing ways to create an effective, non-boring learning environment for high school students to learn people skills, I designed a social game that was verified by learning science experts for its ability to boost student motivation.",
-      shortDescription:
-        "Award-winning social game for teaching people skills, validated by learning science experts.",
+      description: CASE_STUDIES["play-for-people-skills"].dek,
+      shortDescription: CASE_STUDIES["play-for-people-skills"].dek,
       image: "/social-game-mockup.png",
       imageAlt: "Social game interface showing educational cards and game mechanics for teaching interpersonal skills",
       backgroundImage: "/project thumbnails/p4ps background.png",
@@ -252,13 +249,11 @@ export default function Home() {
     {
       id: "icpsr-project",
       comingSoon: true,
-      title: "Modernizing a search page to increase efficiency by 60%",
-      shortTitle: "Modernizing search for social science research",
+      shortTitle: CASE_STUDIES["icpsr-project"].headline,
+      label: caseStudyLabel(CASE_STUDIES["icpsr-project"]),
       company: "ICPSR",
-      description:
-        "I revamped the UX and built a modern design system for the world's largest collection of social science data, enabling social science researchers to more efficiently find and discover key information.",
-      shortDescription:
-        "New search UX and design system for the world's largest social science data archive.",
+      description: CASE_STUDIES["icpsr-project"].dek,
+      shortDescription: CASE_STUDIES["icpsr-project"].dek,
       image: "/icpsr-mockup.png",
       imageAlt: "ICPSR search interface showing modernized data search and filtering capabilities",
       backgroundImage: "/project thumbnails/icpsr background.png",
@@ -281,7 +276,6 @@ export default function Home() {
     {
       id: "delallo",
       comingSoon: true,
-      title: "Elevating family culinary connections for DeLallo",
       shortTitle: "Elevating family culinary connections",
       company: "DeLallo",
       description:
@@ -992,10 +986,14 @@ export default function Home() {
                           className="type-eyebrow mb-2 transition-colors duration-300"
                           style={{ color: primaryColor }}
                         >
-                          Featured
-                          {activeFilter !== "all"
-                            ? ` · ${filterOptions.find((f) => f.toLowerCase() === activeFilter) ?? activeFilter}`
-                            : ""}
+                          {project.label ?? (
+                            <>
+                              Featured
+                              {activeFilter !== "all"
+                                ? ` · ${filterOptions.find((f) => f.toLowerCase() === activeFilter) ?? activeFilter}`
+                                : ""}
+                            </>
+                          )}
                         </p>
                         <h2 className="type-h2">
                           <Link
@@ -1147,7 +1145,10 @@ export default function Home() {
 
                         </div>
 
-                        <h3 className="type-h3 mt-6">
+                        {project.label && (
+                          <p className="type-eyebrow mt-6 text-gray-500">{project.label}</p>
+                        )}
+                        <h3 className={`type-h3 ${project.label ? "mt-2" : "mt-6"}`}>
                           <Link
                             href={href}
                             className="transition-colors duration-300"

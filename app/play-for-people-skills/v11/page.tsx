@@ -10,6 +10,9 @@ import {
   C, SOFT, tint, HERO_BG, Shell, ProjectChip, QuickFacts, PrototypeFrame, Highlights, Section, SectionHead, Pic, IMG, QuoteFrom, QUOTES,
   ExpectedVsActual, Pitfalls, SdtGrid, EmbeddedDesign, GoalsBeforeAfter, Stat, Awards, Heuristics, ArtDirections, Learnings, ClosingCTA,
 } from "@/components/pfps/kit"
+import { CASE_STUDIES } from "@/lib/case-studies"
+
+const TITLE = CASE_STUDIES["play-for-people-skills"]
 
 const c = C
 
@@ -43,18 +46,10 @@ export default function V11() {
     <Shell n={11} name="The pivot, for learners" accent={c}>
       <section style={{ background: HERO_BG }}>
         <div className="max-w-5xl mx-auto px-6 pt-24 pb-10 flex flex-col items-center text-center">
-          <ProjectChip />
-          <h1 className="type-h1 mb-6 fade-in">
-            <span className="block">I built an app to get teens dreaming past school.</span>
-            <span className="block mt-4 type-h2" style={{ color: c }}>
-              They filled it with math tests. So I designed learning that doesn&apos;t feel like learning.
-            </span>
-          </h1>
-          <p className="type-body text-gray-700 max-w-2xl mb-10 fade-in">
-            Our CMU team set out to help South Fayette high schoolers care about people skills. My first idea flopped, and it taught us
-            the real problem was motivation, not content. That led to Terrible Workers, a party game where you pitch yourself for
-            ridiculous jobs. After one game, students set 2.15x more people-skills goals, and schools bought 500+ copies.
-          </p>
+          <ProjectChip>{TITLE.field}</ProjectChip>
+          {/* Headline and dek match the homepage card word for word (lib/case-studies.ts) */}
+          <h1 className="type-h1 mb-6 fade-in max-w-4xl">{TITLE.headline}</h1>
+          <p className="type-body text-gray-700 max-w-2xl mb-10 fade-in">{TITLE.dek}</p>
           <QuickFacts />
         </div>
         <div id="demo" className="max-w-6xl mx-auto px-4 md:px-6 pb-16 scroll-mt-20">
